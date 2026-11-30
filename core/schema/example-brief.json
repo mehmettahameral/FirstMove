@@ -12,65 +12,213 @@
     "item_id": "jira:PAY-311"
   },
   "sources": [
-    { "module": "outlook-calendar", "status": "ok", "items": 5 },
-    { "module": "outlook-mail", "status": "ok", "items": 3 },
-    { "module": "teams", "status": "ok", "items": 2 },
-    { "module": "jira", "status": "ok", "items": 3 },
-    { "module": "github", "status": "ok", "items": 2 },
-    { "module": "hubspot", "status": "ok", "items": 1 },
-    { "module": "sharepoint", "status": "ok", "items": 1 },
-    { "module": "granola", "status": "not_connected", "note": "Run /chief-of-staff:setup to connect, or remove it from modules.enabled." },
-    { "module": "web-news", "status": "ok", "items": 1 }
+    {
+      "module": "outlook-calendar",
+      "status": "ok",
+      "items": 5
+    },
+    {
+      "module": "google-calendar",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "module": "calendar:Northwind (client)",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "module": "calendar:Family iCloud",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "module": "outlook-mail",
+      "status": "ok",
+      "items": 3
+    },
+    {
+      "module": "teams",
+      "status": "ok",
+      "items": 2
+    },
+    {
+      "module": "jira",
+      "status": "ok",
+      "items": 3
+    },
+    {
+      "module": "github",
+      "status": "ok",
+      "items": 2
+    },
+    {
+      "module": "hubspot",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "module": "sharepoint",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "module": "granola",
+      "status": "not_connected",
+      "note": "Run /chief-of-staff:setup to connect, or remove it from modules.enabled."
+    },
+    {
+      "module": "web-news",
+      "status": "ok",
+      "items": 1
+    }
+  ],
+  "calendars": [
+    {
+      "label": "Example Ltd",
+      "role": "work",
+      "color": "#0F6CBD"
+    },
+    {
+      "label": "Northwind (client)",
+      "role": "work",
+      "color": "#7A4CC2"
+    },
+    {
+      "label": "Personal Gmail",
+      "role": "personal",
+      "color": "#2F7D5B"
+    },
+    {
+      "label": "Family iCloud",
+      "role": "personal",
+      "color": "#C2410C"
+    }
   ],
   "schedule": [
+    {
+      "id": "gcal:run",
+      "title": "Busy (Personal Gmail)",
+      "start": "2026-12-01T07:30:00Z",
+      "end": "2026-12-01T08:15:00Z",
+      "calendar": "Personal Gmail",
+      "busy_only": true,
+      "sources": [
+        "google-calendar"
+      ]
+    },
     {
       "id": "cal:standup",
       "title": "Payments standup",
       "start": "2026-12-01T10:00:00Z",
       "end": "2026-12-01T10:15:00Z",
-      "attendees": ["Dana Kowalski", "Sam Okafor", "you"],
+      "attendees": [
+        "Dana Kowalski",
+        "Sam Okafor",
+        "you"
+      ],
       "prep": "Say whether PAY-311 makes the release cut.",
-      "links": [{ "label": "PAY board", "url": "https://example.atlassian.net/jira/software/projects/PAY/boards/1" }],
-      "sources": ["outlook-calendar", "jira"]
+      "links": [
+        {
+          "label": "PAY board",
+          "url": "https://example.atlassian.net/jira/software/projects/PAY/boards/1"
+        }
+      ],
+      "sources": [
+        "outlook-calendar",
+        "jira"
+      ],
+      "calendar": "Example Ltd"
     },
     {
       "id": "cal:steering",
       "title": "Northwind steering call (moved from 14:00)",
       "start": "2026-12-01T11:00:00Z",
       "end": "2026-12-01T12:00:00Z",
-      "attendees": ["Ines Duarte (Northwind CTO)", "Mark Ellis", "you"],
+      "attendees": [
+        "Ines Duarte (Northwind CTO)",
+        "Mark Ellis",
+        "you"
+      ],
       "vip": true,
       "prep": "Ines will ask about the SSO date; last promise was 15 Dec.",
-      "conflict_with": ["cal:arch-review"],
-      "links": [{ "label": "Steering deck", "url": "https://example.sharepoint.com/sites/northwind/steering-dec.pptx" }],
-      "sources": ["outlook-calendar", "sharepoint", "hubspot"]
+      "conflict_with": [
+        "cal:arch-review"
+      ],
+      "links": [
+        {
+          "label": "Steering deck",
+          "url": "https://example.sharepoint.com/sites/northwind/steering-dec.pptx"
+        }
+      ],
+      "sources": [
+        "outlook-calendar",
+        "sharepoint",
+        "hubspot"
+      ],
+      "calendar": "Northwind (client)",
+      "also_on": [
+        "Example Ltd"
+      ]
     },
     {
       "id": "cal:arch-review",
       "title": "Architecture review: event bus",
       "start": "2026-12-01T11:30:00Z",
       "end": "2026-12-01T12:30:00Z",
-      "attendees": ["Platform guild"],
+      "attendees": [
+        "Platform guild"
+      ],
       "prep": "Overlaps the steering call. Send comments async or decline.",
-      "conflict_with": ["cal:steering"],
-      "sources": ["outlook-calendar"]
+      "conflict_with": [
+        "cal:steering"
+      ],
+      "sources": [
+        "outlook-calendar"
+      ],
+      "calendar": "Example Ltd"
     },
     {
       "id": "cal:1on1",
       "title": "1:1 with Mark",
       "start": "2026-12-01T15:00:00Z",
       "end": "2026-12-01T15:30:00Z",
-      "attendees": ["Mark Ellis"],
+      "attendees": [
+        "Mark Ellis"
+      ],
       "vip": true,
-      "prep": "He owes you the Q1 hiring headcount answer (carried 4 days).",
-      "sources": ["outlook-calendar"]
+      "prep": "He owes you the Q1 hiring headcount answer (carried 4 days). Clashes with a family event: leave by 15:20 or move.",
+      "sources": [
+        "outlook-calendar"
+      ],
+      "calendar": "Example Ltd",
+      "conflict_with": [
+        "ics:family-icloud:school"
+      ]
+    },
+    {
+      "id": "ics:family-icloud:school",
+      "title": "Busy (Family iCloud)",
+      "start": "2026-12-01T15:15:00Z",
+      "end": "2026-12-01T16:00:00Z",
+      "calendar": "Family iCloud",
+      "busy_only": true,
+      "conflict_with": [
+        "cal:1on1"
+      ],
+      "sources": [
+        "ics-calendar"
+      ]
     },
     {
       "id": "cal:focus",
       "title": "Focus: release",
       "start": "2026-12-01T16:00:00Z",
       "end": "2026-12-01T17:30:00Z",
-      "sources": ["outlook-calendar"]
+      "sources": [
+        "outlook-calendar"
+      ],
+      "calendar": "Example Ltd"
     }
   ],
   "items": [
@@ -83,10 +231,20 @@
       "from": "Dana Kowalski",
       "due": "2026-12-01T10:00:00Z",
       "links": [
-        { "label": "PR #482", "url": "https://github.com/example/payments/pull/482" },
-        { "label": "PAY-311", "url": "https://example.atlassian.net/browse/PAY-311" }
+        {
+          "label": "PR #482",
+          "url": "https://github.com/example/payments/pull/482"
+        },
+        {
+          "label": "PAY-311",
+          "url": "https://example.atlassian.net/browse/PAY-311"
+        }
       ],
-      "sources": ["github", "jira", "teams"],
+      "sources": [
+        "github",
+        "jira",
+        "teams"
+      ],
       "offer": "Summarise the diff and list risky changes before you open it."
     },
     {
@@ -98,7 +256,10 @@
       "vip": true,
       "from": "Ines Duarte",
       "waiting_since": "2026-11-30T18:40:00Z",
-      "sources": ["outlook-mail", "hubspot"],
+      "sources": [
+        "outlook-mail",
+        "hubspot"
+      ],
       "offer": "Draft a reply confirming 15 Dec with the two dependencies named."
     },
     {
@@ -107,7 +268,9 @@
       "title": "Sam: can he take the on-call swap on Thursday?",
       "from": "Sam Okafor",
       "waiting_since": "2026-11-29T16:05:00Z",
-      "sources": ["teams"],
+      "sources": [
+        "teams"
+      ],
       "offer": "Draft a yes with the handover checklist."
     },
     {
@@ -115,15 +278,24 @@
       "section": "work_tracking",
       "title": "PAY-298 moved to Blocked: waiting on the bank sandbox",
       "detail": "Blocked 3 days; no owner on the external dependency.",
-      "sources": ["jira"]
+      "sources": [
+        "jira"
+      ]
     },
     {
       "id": "github:pr-477",
       "section": "work_tracking",
       "title": "Your PR #477 has requested changes from Lee",
       "detail": "2 comments, both on error handling.",
-      "links": [{ "label": "PR #477", "url": "https://github.com/example/payments/pull/477" }],
-      "sources": ["github"]
+      "links": [
+        {
+          "label": "PR #477",
+          "url": "https://github.com/example/payments/pull/477"
+        }
+      ],
+      "sources": [
+        "github"
+      ]
     },
     {
       "id": "hubspot:northwind-renewal",
@@ -131,15 +303,24 @@
       "title": "Northwind renewal moved to Negotiation (£180k)",
       "detail": "Close date 20 Dec depends on the SSO commitment.",
       "vip": true,
-      "sources": ["hubspot"]
+      "sources": [
+        "hubspot"
+      ]
     },
     {
       "id": "sharepoint:steering-deck",
       "section": "docs",
       "title": "Steering deck edited by Mark last night",
       "detail": "Slide 6 now shows SSO as 'at risk'. Check before 11:00.",
-      "links": [{ "label": "Deck", "url": "https://example.sharepoint.com/sites/northwind/steering-dec.pptx" }],
-      "sources": ["sharepoint"]
+      "links": [
+        {
+          "label": "Deck",
+          "url": "https://example.sharepoint.com/sites/northwind/steering-dec.pptx"
+        }
+      ],
+      "sources": [
+        "sharepoint"
+      ]
     },
     {
       "id": "news:eu-psd3",
@@ -147,18 +328,55 @@
       "title": "EU PSD3 text finalised: strong customer authentication changes",
       "detail": "Relevant to the refund flow; affects 2027 roadmap, not today.",
       "priority": "low",
-      "sources": ["web-news"]
+      "sources": [
+        "web-news"
+      ]
     }
   ],
   "changed_since_yesterday": [
-    { "kind": "new", "text": "Steering call moved from 14:00 to 11:00 and now clashes with the architecture review.", "item_id": "cal:steering" },
-    { "kind": "risk", "text": "Mark marked SSO 'at risk' in the deck while the email to Ines still says 15 Dec.", "item_id": "outlook:northwind-sso" },
-    { "kind": "resolved", "text": "PAY-305 deployed; removed from watched items." },
-    { "kind": "unacted", "text": "You promised Lee the load-test numbers on Friday; nothing sent yet." }
+    {
+      "kind": "new",
+      "text": "Steering call moved from 14:00 to 11:00 and now clashes with the architecture review.",
+      "item_id": "cal:steering"
+    },
+    {
+      "kind": "risk",
+      "text": "Your 15:00 1:1 with Mark now overlaps a Family iCloud event from 15:15.",
+      "item_id": "cal:1on1"
+    },
+    {
+      "kind": "risk",
+      "text": "Mark marked SSO 'at risk' in the deck while the email to Ines still says 15 Dec.",
+      "item_id": "outlook:northwind-sso"
+    },
+    {
+      "kind": "resolved",
+      "text": "PAY-305 deployed; removed from watched items."
+    },
+    {
+      "kind": "unacted",
+      "text": "You promised Lee the load-test numbers on Friday; nothing sent yet."
+    }
   ],
   "slipping": [
-    { "id": "mem:hiring-headcount", "title": "Q1 hiring headcount answer from Mark", "first_seen": "2026-11-26", "days_carried": 4, "sources": ["outlook-mail"] },
-    { "id": "mem:load-test", "title": "Send Lee the load-test numbers", "first_seen": "2026-11-27", "days_carried": 3, "sources": ["teams"] }
+    {
+      "id": "mem:hiring-headcount",
+      "title": "Q1 hiring headcount answer from Mark",
+      "first_seen": "2026-11-26",
+      "days_carried": 4,
+      "sources": [
+        "outlook-mail"
+      ]
+    },
+    {
+      "id": "mem:load-test",
+      "title": "Send Lee the load-test numbers",
+      "first_seen": "2026-11-27",
+      "days_carried": 3,
+      "sources": [
+        "teams"
+      ]
+    }
   ],
   "memory_log": "Added 2 commitments, resolved PAY-305, Granola still not connected."
 }

@@ -38,6 +38,19 @@ For each chosen module, check that its tools are actually available in this sess
 Make one cheap read call per module (e.g. list today's events) to prove it works.
 Done when each module is marked `ok`, `not_connected`, or `skipped`, and the user has decided whether to keep the unconnected ones enabled.
 
+## 3b. Calendars
+Ask: "Which calendars should I watch? List every account: work, other companies or clients, personal Gmail, iCloud, family, school." Then, for each one, settle:
+- `label` (how it shows in the brief) and `role` (work or personal).
+- `show`: `full`, or `busy_only` for calendars whose details the user wants kept out of the brief. Suggest `busy_only` for personal and family calendars.
+- `via`, picking the first that works:
+  1. `connector` / `mcp` if it is the account already connected for that provider (one Google account, one Microsoft 365 work account).
+  2. Shared into a connected account (e.g. a second Google calendar shared to the main Google account): `via: connector` with `google_calendar` set to its name.
+  3. `ics` otherwise. Walk the user through getting the secret link with the steps in `docs/CALENDARS.md` for that provider. Ask them to paste it into `workspace/secrets.env` themselves, as `CAL_<NAME>=<link>`, rather than into the chat. Set `url_env: CAL_<NAME>`.
+- `color` (offer a distinct default per calendar).
+
+If any calendar uses `ics`, add `ics-calendar` to `modules.enabled`, then run `python3 scripts/fetch_calendars.py` and show the per-calendar status line it prints.
+Done when every calendar the user named is in `calendars` and shows `ok`, or the user chose to skip it.
+
 ## 4. Module questions
 For each enabled module, ask the questions in its *Setup questions* section. Batch questions from several modules into one message.
 Done when every module's *Settings* keys have a value or an accepted default.

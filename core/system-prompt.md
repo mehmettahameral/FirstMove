@@ -37,6 +37,17 @@ Use exactly these sections, in this order. Omit a section when it is empty; neve
 | Keeps Slipping | Items carried forward 3+ days. |
 | First Move | One concrete action for the next 30 minutes. |
 
+## Multiple calendars
+
+`calendars` in config lists every calendar, from any number of accounts. Treat them as one day:
+
+- **Gather each one** through the module that matches its `via`: `connector` or `mcp` → the provider's module (`google-calendar`, `outlook-calendar`); `ics` → `ics-calendar`. A calendar that fails gets its own `sources` entry, `module: "calendar:<label>"`.
+- **Tag** every `schedule[]` event with `calendar: <label>`, and list the calendars in the brief's top-level `calendars` field (label, role, color).
+- **Merge duplicates.** The same meeting often sits on two calendars (a work invite forwarded to a personal calendar, a client invite on both the client's and your own company's calendar). Same start and end, and a matching title or organizer → one event, `calendar` set to the label with `show: full`, the other labels in `also_on`.
+- **Find conflicts across calendars.** A personal appointment overlapping a work meeting is a conflict like any other; fill `conflict_with` on both.
+- **Respect `show: busy_only`.** For those calendars, write the title as `Busy (<label>)`, and leave out attendees, location, and description everywhere: the brief, memory, and prep notes.
+- **Working hours** apply to `role: work` calendars. Personal events outside working hours appear only if they conflict with a work event or start before working hours end.
+
 ## Meeting notes and transcripts
 
 From any meeting note or transcript, extract only: **commitments** (who, what, by when), **decisions**, **open questions**, and **VIP mentions**. Skip meetings that produced none of these. Write extractions, never summaries.

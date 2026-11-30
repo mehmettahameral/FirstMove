@@ -19,10 +19,24 @@ vips:
   - { name: "Mark Ellis", match: ["mark.ellis@example.com"], why: "Manager" }
   - { name: "Ines Duarte", match: ["@northwind.com"], why: "Key client CTO" }
 
+# Every calendar you want in the brief. Add as many as you like, from any account.
+# provider: google | outlook | icloud | ics
+# via:      connector (Claude connector) | mcp (Codex MCP server) | ics (subscription link)
+# show:     full (titles and attendees) | busy_only (appears as "Busy", e.g. a personal calendar)
+# For via: ics, put the secret link in workspace/secrets.env and name the variable in url_env.
+# How to get each link: docs/CALENDARS.md
+calendars:
+  - { label: "Example Ltd", provider: outlook, via: connector, role: work, show: full, color: "#0F6CBD" }
+  - { label: "Northwind (client)", provider: outlook, via: ics, url_env: CAL_NORTHWIND, role: work, show: full, color: "#7A4CC2" }
+  - { label: "Personal Gmail", provider: google, via: connector, role: personal, show: busy_only, color: "#2F7D5B" }
+  - { label: "Family iCloud", provider: icloud, via: ics, url_env: CAL_ICLOUD, role: personal, show: busy_only, color: "#C2410C" }
+
 modules:
   # Any file name from core/modules/ (without .md).
   enabled:
     - outlook-calendar
+    - google-calendar
+    - ics-calendar      # needed for any calendar with via: ics
     - outlook-mail
     - teams
     - sharepoint

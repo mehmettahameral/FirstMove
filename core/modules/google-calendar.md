@@ -10,7 +10,9 @@ codex_mcp: google-workspace
 Today's shape: meetings, conflicts, and what to prepare.
 
 ## Fetch
-- Events from the start of today to the end of `brief.lookahead_days` (default: today plus tomorrow morning), in `user.timezone`, from the user's primary calendar.
+- Every entry in config `calendars` with `provider: google` and `via: connector` or `mcp`. Without a `calendars` list, read the primary calendar.
+- Events from the start of today to the end of `brief.lookahead_days` (default: today plus tomorrow morning), in `user.timezone`.
+- A connector is signed in to one Google account. Calendars from a second Google account either get shared into this account (then list them here by name in `google_calendar`) or come in through `via: ics` (see `docs/CALENDARS.md`).
 - For each event: title, start, end, attendees with response status, description, attached or linked documents, conferencing link.
 
 ## Signal
@@ -25,13 +27,13 @@ Today's shape: meetings, conflicts, and what to prepare.
 Declined events, all-day "Out of office" markers from others, focus blocks (list them, but give no prep), recurring events the user has marked optional.
 
 ## Maps to
-`schedule[]` with `id: gcal:<eventId>`. Deadlines in event titles ("Submit X by 5pm") also become a `must_do` item.
+`schedule[]` with `id: gcal:<eventId>` and `calendar: <label>`; apply the system prompt's *Multiple calendars* rules. Deadlines in event titles ("Submit X by 5pm") also become a `must_do` item.
 
 ## Settings
-`calendars` (list of extra calendar names, default only primary).
+Per entry in `calendars`: `google_calendar` (calendar name inside the account, default primary).
 
 ## Setup questions
-- Which calendars besides your primary one should I read?
+Asked in the setup skill's calendar step.
 
 ## Fallback
 `{ "module": "google-calendar", "status": "failed", "note": "<error in one line>" }`. Keep the Schedule section with a one-line note instead.

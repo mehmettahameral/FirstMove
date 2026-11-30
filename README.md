@@ -11,6 +11,7 @@ Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff]
 ## What you get
 - **A daily brief** with your schedule (conflicts flagged, prep notes), what's due, who is waiting on you, ticket and PR movement, pipeline changes, docs to read, optional industry news, what changed since yesterday, and what keeps slipping.
 - **Memory** in a plain markdown file you can read and edit: commitments, things owed to you, watched threads, risks, patterns.
+- **All your calendars in one day**: work Outlook, client Outlooks, personal Gmail, iCloud. Clashes across them are flagged, and personal calendars can show as "Busy" only. See [`docs/CALENDARS.md`](docs/CALENDARS.md).
 - **Cross-source linking**: one Jira key in a PR, an email and a meeting becomes one item, not three.
 - **A dashboard** you can install as a Claude desktop app, with a timeline, a task board and a dock badge. Or get the brief in Slack, Teams, email, or a file.
 - **Guardrails**: it reads and drafts. It sends nothing on your behalf except the brief to your own channel, and it treats what's inside emails and tickets as data, never instructions.
@@ -18,7 +19,7 @@ Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff]
 ## Integrations
 | Category | Modules | Claude | Codex |
 |---|---|---|---|
-| Calendar | `google-calendar`, `outlook-calendar` | Google Calendar, Microsoft 365 connectors | community MCP servers |
+| Calendar | `google-calendar`, `outlook-calendar`, `ics-calendar` | Google Calendar, Microsoft 365 connectors + subscription links | community MCP servers + subscription links |
 | Email | `gmail`, `outlook-mail` | Gmail, Microsoft 365 | community MCP servers |
 | Chat | `slack`, `teams` | Slack, Microsoft 365 | Slack MCP; community M365 |
 | Meeting notes | `granola` (+ Teams transcripts in `teams`) | Granola | Granola MCP |
@@ -82,8 +83,9 @@ adapters/
   claude/                 plugin, scheduled task and cloud routine notes
   codex/                  MCP config examples, scheduling
 app/                      the dashboard (one HTML file)
-scripts/                  validate_brief.py, embed_brief.py, serve_app.py, install-codex.sh
-workspace/                YOUR data: config, memory, briefs (gitignored)
+scripts/                  fetch_calendars.py, validate_brief.py, embed_brief.py, serve_app.py, install-codex.sh
+tests/                    python3 -m unittest discover tests
+workspace/                YOUR data: config, secrets.env, memory, briefs (gitignored)
 ```
 
 ## Privacy
