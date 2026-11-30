@@ -27,6 +27,9 @@ Bot posts already covered by another module, social channels, emoji-only replies
 ## Maps to
 `items[]` with `id: slack:<channelId>:<ts>`. Link with the message permalink.
 
+## Activity (for standup)
+Messages the user posted in the standup period that made a decision, delivered something, or unblocked someone (`from:@me after:<from> before:<to>`). Kind: `messages`.
+
 ## Settings
 `channels_to_watch` (list), `ignore_channels` (list).
 

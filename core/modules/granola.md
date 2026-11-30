@@ -27,6 +27,9 @@ Small talk, status recaps of things already in other sources, the meeting's gene
 ## Maps to
 `items[]` and `changed_since_yesterday[]` with `id: granola:<noteId>:<n>`. Link the note.
 
+## Activity (for standup)
+Meetings in the standup period where the user made a commitment or a decision was reached. Kind: `meetings`.
+
 ## Settings
 None.
 

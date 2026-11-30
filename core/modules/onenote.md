@@ -23,6 +23,9 @@ Personal pages outside `notebooks`, pages the user only viewed.
 ## Maps to
 `items[]` with `id: onenote:<pageId>`.
 
+## Activity (for standup)
+Pages the user wrote in the standup period. Kind: `docs`.
+
 ## Settings
 `notebooks` (list of notebook names).
 

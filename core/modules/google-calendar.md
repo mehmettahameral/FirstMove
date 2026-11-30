@@ -29,6 +29,9 @@ Declined events, all-day "Out of office" markers from others, focus blocks (list
 ## Maps to
 `schedule[]` with `id: gcal:<eventId>` and `calendar: <label>`; apply the system prompt's *Multiple calendars* rules. Deadlines in event titles ("Submit X by 5pm") also become a `must_do` item.
 
+## Activity (for standup)
+Meetings in the standup period the user accepted, organised, or attended that produced an outcome (from notes, transcripts, or follow-up messages). A meeting alone is not an accomplishment; its outcome is. Kind: `meetings`.
+
 ## Settings
 Per entry in `calendars`: `google_calendar` (calendar name inside the account, default primary).
 

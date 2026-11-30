@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brief</title>
+<title>FirstMove</title>
 <style>
   :root {
     --fog: #EEF1F4;
@@ -89,6 +89,28 @@
   .move.done { opacity: .6; }
   .move.done p.act { text-decoration: line-through; }
 
+  /* Standup */
+  .standup { margin: 0 0 44px; }
+  .standup > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .standup > header h2 { font: 600 17px/1.3 var(--sans); margin: 0; }
+  .standup > header h2 small { font-weight: 400; color: var(--slate); margin-left: 6px; font-size: 14px; }
+  .copybtn { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; min-height: 36px; }
+  .su-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .su-col { padding: 12px 20px 4px 0; }
+  .su-col + .su-col { padding-left: 20px; border-left: 1px solid var(--line); }
+  .su-col h3 { margin: 0 0 8px; font: 600 15px/1.3 var(--sans); }
+  .su-col ul { list-style: none; margin: 0; padding: 0; }
+  .su-col li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .su-col li:last-child { border-bottom: 0; }
+  .su-col .tag { font-size: 12px; font-weight: 600; color: var(--saffron); margin-left: 6px; }
+  @media (prefers-color-scheme: light) { .su-col .tag { color: #9A6A00; } }
+  :root[data-theme="light"] .su-col .tag { color: #9A6A00; }
+  :root[data-theme="dark"] .su-col .tag { color: var(--saffron); }
+  .su-col .wait { display: block; font-size: 13px; color: var(--slate); }
+  .su-col.blk li { padding-left: 14px; position: relative; }
+  .su-col.blk li::before { content: ""; position: absolute; left: 0; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); }
+  .clear { color: var(--ok); font-weight: 600; padding: 6px 0; }
+
   /* Main grid */
   .grid { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 40px; align-items: start; }
   section > h2 { font: 600 17px/1.3 var(--sans); margin: 0 0 12px; }
@@ -171,6 +193,8 @@
 
   @media (max-width: 860px) {
     .wrap { padding: 16px 16px 48px; }
+    .su-cols { grid-template-columns: 1fr; }
+    .su-col + .su-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
     .grid, .lower { grid-template-columns: 1fr; }
     .cols { grid-template-columns: 1fr 1fr; }
     .move { grid-template-columns: 1fr; }
@@ -200,7 +224,7 @@
   Use scripts/embed_brief.py rather than editing by hand.
 -->
 <script type="application/json" id="brief-data">
-/*BRIEF-START*/{"schema_version":"1.0","date":"2026-12-01","generated_at":"2026-12-01T06:58:12Z","timezone":"Europe/London","agent":"sample","headline":"Release day for Payments v2: the PR is still waiting on your review, and the client steering call moved to 11:00.","quiet_day":false,"first_move":{"action":"Review PR #482 (PAY-311 refund idempotency) before the 10:00 standup.","why":"It blocks today's release and Dana asked twice.","item_id":"jira:PAY-311"},"sources":[{"module":"outlook-calendar","status":"ok","items":5},{"module":"google-calendar","status":"ok","items":1},{"module":"calendar:Northwind (client)","status":"ok","items":1},{"module":"calendar:Family iCloud","status":"ok","items":1},{"module":"outlook-mail","status":"ok","items":3},{"module":"teams","status":"ok","items":2},{"module":"jira","status":"ok","items":3},{"module":"github","status":"ok","items":2},{"module":"hubspot","status":"ok","items":1},{"module":"sharepoint","status":"ok","items":1},{"module":"granola","status":"not_connected","note":"Run /chief-of-staff:setup to connect, or remove it from modules.enabled."},{"module":"web-news","status":"ok","items":1}],"calendars":[{"label":"Example Ltd","role":"work","color":"#0F6CBD"},{"label":"Northwind (client)","role":"work","color":"#7A4CC2"},{"label":"Personal Gmail","role":"personal","color":"#2F7D5B"},{"label":"Family iCloud","role":"personal","color":"#C2410C"}],"schedule":[{"id":"gcal:run","title":"Busy (Personal Gmail)","start":"2026-12-01T07:30:00Z","end":"2026-12-01T08:15:00Z","calendar":"Personal Gmail","busy_only":true,"sources":["google-calendar"]},{"id":"cal:standup","title":"Payments standup","start":"2026-12-01T10:00:00Z","end":"2026-12-01T10:15:00Z","attendees":["Dana Kowalski","Sam Okafor","you"],"prep":"Say whether PAY-311 makes the release cut.","links":[{"label":"PAY board","url":"https://example.atlassian.net/jira/software/projects/PAY/boards/1"}],"sources":["outlook-calendar","jira"],"calendar":"Example Ltd"},{"id":"cal:steering","title":"Northwind steering call (moved from 14:00)","start":"2026-12-01T11:00:00Z","end":"2026-12-01T12:00:00Z","attendees":["Ines Duarte (Northwind CTO)","Mark Ellis","you"],"vip":true,"prep":"Ines will ask about the SSO date; last promise was 15 Dec.","conflict_with":["cal:arch-review"],"links":[{"label":"Steering deck","url":"https://example.sharepoint.com/sites/northwind/steering-dec.pptx"}],"sources":["outlook-calendar","sharepoint","hubspot"],"calendar":"Northwind (client)","also_on":["Example Ltd"]},{"id":"cal:arch-review","title":"Architecture review: event bus","start":"2026-12-01T11:30:00Z","end":"2026-12-01T12:30:00Z","attendees":["Platform guild"],"prep":"Overlaps the steering call. Send comments async or decline.","conflict_with":["cal:steering"],"sources":["outlook-calendar"],"calendar":"Example Ltd"},{"id":"cal:1on1","title":"1:1 with Mark","start":"2026-12-01T15:00:00Z","end":"2026-12-01T15:30:00Z","attendees":["Mark Ellis"],"vip":true,"prep":"He owes you the Q1 hiring headcount answer (carried 4 days). Clashes with a family event: leave by 15:20 or move.","sources":["outlook-calendar"],"calendar":"Example Ltd","conflict_with":["ics:family-icloud:school"]},{"id":"ics:family-icloud:school","title":"Busy (Family iCloud)","start":"2026-12-01T15:15:00Z","end":"2026-12-01T16:00:00Z","calendar":"Family iCloud","busy_only":true,"conflict_with":["cal:1on1"],"sources":["ics-calendar"]},{"id":"cal:focus","title":"Focus: release","start":"2026-12-01T16:00:00Z","end":"2026-12-01T17:30:00Z","sources":["outlook-calendar"],"calendar":"Example Ltd"}],"items":[{"id":"jira:PAY-311","section":"must_do","title":"Review PR #482: refund idempotency (PAY-311)","detail":"CI green, 2 approvals needed, you are the second. Blocks the 17:00 release.","priority":"high","from":"Dana Kowalski","due":"2026-12-01T10:00:00Z","links":[{"label":"PR #482","url":"https://github.com/example/payments/pull/482"},{"label":"PAY-311","url":"https://example.atlassian.net/browse/PAY-311"}],"sources":["github","jira","teams"],"offer":"Summarise the diff and list risky changes before you open it."},{"id":"outlook:northwind-sso","section":"needs_response","title":"Ines asks for a firm SSO go-live date","detail":"Sent yesterday 18:40. Answer before the 11:00 call or in it.","priority":"high","vip":true,"from":"Ines Duarte","waiting_since":"2026-11-30T18:40:00Z","sources":["outlook-mail","hubspot"],"offer":"Draft a reply confirming 15 Dec with the two dependencies named."},{"id":"teams:sam-dm","section":"needs_response","title":"Sam: can he take the on-call swap on Thursday?","from":"Sam Okafor","waiting_since":"2026-11-29T16:05:00Z","sources":["teams"],"offer":"Draft a yes with the handover checklist."},{"id":"jira:PAY-298","section":"work_tracking","title":"PAY-298 moved to Blocked: waiting on the bank sandbox","detail":"Blocked 3 days; no owner on the external dependency.","sources":["jira"]},{"id":"github:pr-477","section":"work_tracking","title":"Your PR #477 has requested changes from Lee","detail":"2 comments, both on error handling.","links":[{"label":"PR #477","url":"https://github.com/example/payments/pull/477"}],"sources":["github"]},{"id":"hubspot:northwind-renewal","section":"pipeline","title":"Northwind renewal moved to Negotiation (£180k)","detail":"Close date 20 Dec depends on the SSO commitment.","vip":true,"sources":["hubspot"]},{"id":"sharepoint:steering-deck","section":"docs","title":"Steering deck edited by Mark last night","detail":"Slide 6 now shows SSO as 'at risk'. Check before 11:00.","links":[{"label":"Deck","url":"https://example.sharepoint.com/sites/northwind/steering-dec.pptx"}],"sources":["sharepoint"]},{"id":"news:eu-psd3","section":"industry","title":"EU PSD3 text finalised: strong customer authentication changes","detail":"Relevant to the refund flow; affects 2027 roadmap, not today.","priority":"low","sources":["web-news"]}],"changed_since_yesterday":[{"kind":"new","text":"Steering call moved from 14:00 to 11:00 and now clashes with the architecture review.","item_id":"cal:steering"},{"kind":"risk","text":"Your 15:00 1:1 with Mark now overlaps a Family iCloud event from 15:15.","item_id":"cal:1on1"},{"kind":"risk","text":"Mark marked SSO 'at risk' in the deck while the email to Ines still says 15 Dec.","item_id":"outlook:northwind-sso"},{"kind":"resolved","text":"PAY-305 deployed; removed from watched items."},{"kind":"unacted","text":"You promised Lee the load-test numbers on Friday; nothing sent yet."}],"slipping":[{"id":"mem:hiring-headcount","title":"Q1 hiring headcount answer from Mark","first_seen":"2026-11-26","days_carried":4,"sources":["outlook-mail"]},{"id":"mem:load-test","title":"Send Lee the load-test numbers","first_seen":"2026-11-27","days_carried":3,"sources":["teams"]}],"memory_log":"Added 2 commitments, resolved PAY-305, Granola still not connected."}/*BRIEF-END*/
+/*BRIEF-START*/{"schema_version":"1.0","date":"2026-12-01","generated_at":"2026-12-01T06:58:12Z","timezone":"Europe/London","agent":"sample","headline":"Release day for Payments v2: the PR is still waiting on your review, and the client steering call moved to 11:00.","quiet_day":false,"first_move":{"action":"Review PR #482 (PAY-311 refund idempotency) before the 10:00 standup.","why":"It blocks today's release and Dana asked twice.","item_id":"jira:PAY-311"},"standup":{"position":"top","period":{"from":"2026-11-30T00:00:00Z","to":"2026-12-01T00:00:00Z","label":"Yesterday"},"yesterday":[{"text":"Merged PR #476 (PAY-305, webhook retries) and deployed it to production","item_id":"jira:PAY-305","sources":["github","jira"]},{"text":"Reviewed and approved #471 and #473 for the platform team","sources":["github"]},{"text":"Agreed the 15 Dec SSO target with Mark in the roadmap sync","sources":["outlook-calendar","teams"]},{"text":"Rewrote slides 3–5 of the Northwind steering deck","sources":["sharepoint"]}],"today":[{"text":"Review PR #482 (PAY-311) so it makes the 17:00 release","item_id":"jira:PAY-311","sources":["github","jira"]},{"text":"Confirm the SSO date with Ines at the 11:00 steering call","item_id":"cal:steering","sources":["outlook-calendar","outlook-mail"]},{"text":"Send Lee the load-test numbers","carried":true,"sources":["teams"]},{"text":"Address Lee's two comments on PR #477","item_id":"github:pr-477","sources":["github"]}],"blockers":[{"text":"PAY-298 blocked on the bank sandbox; no owner on the bank side","waiting_on":"Bank partner","since":"2026-11-26","item_id":"jira:PAY-298","sources":["jira"]},{"text":"Q1 hiring headcount answer, promised last Thursday","waiting_on":"Mark Ellis","since":"2026-11-26","sources":["outlook-mail"]}],"copy_text":"Yesterday:\n- Merged PR #476 (PAY-305, webhook retries) and deployed it\n- Reviewed and approved #471 and #473 for the platform team\n- Agreed the 15 Dec SSO target in the roadmap sync\n- Rewrote slides 3–5 of the steering deck\nToday:\n- Review PR #482 (PAY-311) for the 17:00 release\n- Confirm the SSO date at the 11:00 steering call\n- Send Lee the load-test numbers (carried)\n- Address review comments on PR #477\nBlockers:\n- PAY-298 waiting on the bank sandbox since 26 Nov\n- Waiting on Q1 hiring headcount since 26 Nov"},"sources":[{"module":"outlook-calendar","status":"ok","items":5},{"module":"google-calendar","status":"ok","items":1},{"module":"calendar:Northwind (client)","status":"ok","items":1},{"module":"calendar:Family iCloud","status":"ok","items":1},{"module":"outlook-mail","status":"ok","items":3},{"module":"teams","status":"ok","items":2},{"module":"jira","status":"ok","items":3},{"module":"github","status":"ok","items":2},{"module":"hubspot","status":"ok","items":1},{"module":"sharepoint","status":"ok","items":1},{"module":"granola","status":"not_connected","note":"Run /firstmove:setup to connect, or remove it from modules.enabled."},{"module":"web-news","status":"ok","items":1}],"calendars":[{"label":"Example Ltd","role":"work","color":"#0F6CBD"},{"label":"Northwind (client)","role":"work","color":"#7A4CC2"},{"label":"Personal Gmail","role":"personal","color":"#2F7D5B"},{"label":"Family iCloud","role":"personal","color":"#C2410C"}],"schedule":[{"id":"gcal:run","title":"Busy (Personal Gmail)","start":"2026-12-01T07:30:00Z","end":"2026-12-01T08:15:00Z","calendar":"Personal Gmail","busy_only":true,"sources":["google-calendar"]},{"id":"cal:standup","title":"Payments standup","start":"2026-12-01T10:00:00Z","end":"2026-12-01T10:15:00Z","attendees":["Dana Kowalski","Sam Okafor","you"],"prep":"Say whether PAY-311 makes the release cut.","links":[{"label":"PAY board","url":"https://example.atlassian.net/jira/software/projects/PAY/boards/1"}],"sources":["outlook-calendar","jira"],"calendar":"Example Ltd"},{"id":"cal:steering","title":"Northwind steering call (moved from 14:00)","start":"2026-12-01T11:00:00Z","end":"2026-12-01T12:00:00Z","attendees":["Ines Duarte (Northwind CTO)","Mark Ellis","you"],"vip":true,"prep":"Ines will ask about the SSO date; last promise was 15 Dec.","conflict_with":["cal:arch-review"],"links":[{"label":"Steering deck","url":"https://example.sharepoint.com/sites/northwind/steering-dec.pptx"}],"sources":["outlook-calendar","sharepoint","hubspot"],"calendar":"Northwind (client)","also_on":["Example Ltd"]},{"id":"cal:arch-review","title":"Architecture review: event bus","start":"2026-12-01T11:30:00Z","end":"2026-12-01T12:30:00Z","attendees":["Platform guild"],"prep":"Overlaps the steering call. Send comments async or decline.","conflict_with":["cal:steering"],"sources":["outlook-calendar"],"calendar":"Example Ltd"},{"id":"cal:1on1","title":"1:1 with Mark","start":"2026-12-01T15:00:00Z","end":"2026-12-01T15:30:00Z","attendees":["Mark Ellis"],"vip":true,"prep":"He owes you the Q1 hiring headcount answer (carried 4 days). Clashes with a family event: leave by 15:20 or move.","sources":["outlook-calendar"],"calendar":"Example Ltd","conflict_with":["ics:family-icloud:school"]},{"id":"ics:family-icloud:school","title":"Busy (Family iCloud)","start":"2026-12-01T15:15:00Z","end":"2026-12-01T16:00:00Z","calendar":"Family iCloud","busy_only":true,"conflict_with":["cal:1on1"],"sources":["ics-calendar"]},{"id":"cal:focus","title":"Focus: release","start":"2026-12-01T16:00:00Z","end":"2026-12-01T17:30:00Z","sources":["outlook-calendar"],"calendar":"Example Ltd"}],"items":[{"id":"jira:PAY-311","section":"must_do","title":"Review PR #482: refund idempotency (PAY-311)","detail":"CI green, 2 approvals needed, you are the second. Blocks the 17:00 release.","priority":"high","from":"Dana Kowalski","due":"2026-12-01T10:00:00Z","links":[{"label":"PR #482","url":"https://github.com/example/payments/pull/482"},{"label":"PAY-311","url":"https://example.atlassian.net/browse/PAY-311"}],"sources":["github","jira","teams"],"offer":"Summarise the diff and list risky changes before you open it."},{"id":"outlook:northwind-sso","section":"needs_response","title":"Ines asks for a firm SSO go-live date","detail":"Sent yesterday 18:40. Answer before the 11:00 call or in it.","priority":"high","vip":true,"from":"Ines Duarte","waiting_since":"2026-11-30T18:40:00Z","sources":["outlook-mail","hubspot"],"offer":"Draft a reply confirming 15 Dec with the two dependencies named."},{"id":"teams:sam-dm","section":"needs_response","title":"Sam: can he take the on-call swap on Thursday?","from":"Sam Okafor","waiting_since":"2026-11-29T16:05:00Z","sources":["teams"],"offer":"Draft a yes with the handover checklist."},{"id":"jira:PAY-298","section":"work_tracking","title":"PAY-298 moved to Blocked: waiting on the bank sandbox","detail":"Blocked 3 days; no owner on the external dependency.","sources":["jira"]},{"id":"github:pr-477","section":"work_tracking","title":"Your PR #477 has requested changes from Lee","detail":"2 comments, both on error handling.","links":[{"label":"PR #477","url":"https://github.com/example/payments/pull/477"}],"sources":["github"]},{"id":"hubspot:northwind-renewal","section":"pipeline","title":"Northwind renewal moved to Negotiation (£180k)","detail":"Close date 20 Dec depends on the SSO commitment.","vip":true,"sources":["hubspot"]},{"id":"sharepoint:steering-deck","section":"docs","title":"Steering deck edited by Mark last night","detail":"Slide 6 now shows SSO as 'at risk'. Check before 11:00.","links":[{"label":"Deck","url":"https://example.sharepoint.com/sites/northwind/steering-dec.pptx"}],"sources":["sharepoint"]},{"id":"news:eu-psd3","section":"industry","title":"EU PSD3 text finalised: strong customer authentication changes","detail":"Relevant to the refund flow; affects 2027 roadmap, not today.","priority":"low","sources":["web-news"]}],"changed_since_yesterday":[{"kind":"new","text":"Steering call moved from 14:00 to 11:00 and now clashes with the architecture review.","item_id":"cal:steering"},{"kind":"risk","text":"Your 15:00 1:1 with Mark now overlaps a Family iCloud event from 15:15.","item_id":"cal:1on1"},{"kind":"risk","text":"Mark marked SSO 'at risk' in the deck while the email to Ines still says 15 Dec.","item_id":"outlook:northwind-sso"},{"kind":"resolved","text":"PAY-305 deployed; removed from watched items."},{"kind":"unacted","text":"You promised Lee the load-test numbers on Friday; nothing sent yet."}],"slipping":[{"id":"mem:hiring-headcount","title":"Q1 hiring headcount answer from Mark","first_seen":"2026-11-26","days_carried":4,"sources":["outlook-mail"]},{"id":"mem:load-test","title":"Send Lee the load-test numbers","first_seen":"2026-11-27","days_carried":3,"sources":["teams"]}],"memory_log":"Added 2 commitments, resolved PAY-305, Granola still not connected."}/*BRIEF-END*/
 </script>
 
 <script>
@@ -322,6 +346,8 @@
     const fm = b.first_move || {};
     const doneKey = `cos:move:${b.date}`;
     const moveDone = store.get(doneKey, false);
+    const su = standup(b.standup, tz);
+    const pos = (b.standup && b.standup.position) || "top";
 
     $("#main").innerHTML = `
       <h1>${esc(b.headline)}</h1>
@@ -333,6 +359,7 @@
         ${fm.why ? `<p class="why">${esc(fm.why)}</p>` : ""}
         <button type="button" id="moveBtn">${moveDone ? "Undo" : "Mark done"}</button>
       </section>` : ""}
+      ${pos === "top" ? su : ""}
       <div class="grid">
         <section aria-label="Schedule">
           <h2>Schedule <small>${(b.schedule || []).length} meetings</small></h2>
@@ -348,9 +375,13 @@
           }).join("") || `<p class="empty">Nothing needs you from your tools today.</p>`}
         </div>
       </div>
+      ${pos === "after_schedule" ? su : ""}
       ${lower(b)}
       ${board(b)}
+      ${pos === "bottom" ? su : ""}
     `;
+    const cb = $("#copyStandup");
+    if (cb) cb.onclick = () => copy(standupText(b.standup), "Standup copied");
 
     const mb = $("#moveBtn");
     if (mb) mb.onclick = () => { store.set(doneKey, !moveDone); render(); };
@@ -363,6 +394,26 @@
     wireBoard(b);
     $("#gen").textContent = b.generated_at ? `Generated ${new Date(b.generated_at).toLocaleString("en-GB", { timeZone: tz, dateStyle: "medium", timeStyle: "short" })}${b.agent ? ` by ${b.agent}` : ""}` : "";
     updateBadge(b);
+  }
+
+  function standup(st, tz) {
+    if (!st) return "";
+    const fmtSince = (d) => d ? ` since ${dayLabel(String(d).slice(0, 10), { day: "numeric", month: "short" })}` : "";
+    const list = (arr, empty) => arr && arr.length ? `<ul>${arr.map(e => `<li>${esc(e.text)}${e.carried ? '<span class="tag">carried</span>' : ""}${e.waiting_on || e.since ? `<span class="wait">Waiting on ${esc(e.waiting_on || "someone")}${esc(fmtSince(e.since))}</span>` : ""}</li>`).join("")}</ul>` : empty;
+    const label = st.period && st.period.label ? st.period.label : "Yesterday";
+    return `<section class="standup" aria-label="Standup">
+      <header><h2>Standup</h2><button type="button" class="copybtn" id="copyStandup">Copy standup</button></header>
+      <div class="su-cols">
+        <div class="su-col"><h3>${esc(label)}</h3>${list(st.yesterday, `<p class="empty">No activity found for ${esc(label.toLowerCase())}.</p>`)}</div>
+        <div class="su-col"><h3>Today</h3>${list(st.today, `<p class="empty">Nothing planned yet.</p>`)}</div>
+        <div class="su-col blk"><h3>Blockers</h3>${list(st.blockers, `<p class="clear">No blockers</p>`)}</div>
+      </div></section>`;
+  }
+  function standupText(st) {
+    if (!st) return "";
+    if (st.copy_text) return st.copy_text;
+    const lines = (arr) => (arr || []).map(e => `- ${e.text}${e.carried ? " (carried)" : ""}`).join("\n");
+    return `${(st.period && st.period.label) || "Yesterday"}:\n${lines(st.yesterday) || "- Nothing logged"}\nToday:\n${lines(st.today) || "- TBC"}\nBlockers:\n${lines(st.blockers) || "- None"}`;
   }
 
   function itemRow(i) {
@@ -493,7 +544,7 @@
   function updateBadge(b) {
     const state = boardState(b), titles = boardTitles(b);
     const open = Object.keys(state).filter(id => titles[id] && state[id] !== "done").length;
-    document.title = open ? `(${open}) Brief` : "Brief";
+    document.title = open ? `(${open}) FirstMove` : "FirstMove";
     try { if (navigator.setAppBadge) open ? navigator.setAppBadge(open) : navigator.clearAppBadge(); } catch { /* not supported */ }
   }
 
@@ -503,8 +554,8 @@
     const t = $(".toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
-  async function copy(text) {
-    try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Claude."); }
+  async function copy(text, done = "Copied. Paste it to Claude.") {
+    try { await navigator.clipboard.writeText(text); toast(done); }
     catch { toast("Copy is blocked here. Select the text and copy it yourself."); }
   }
 

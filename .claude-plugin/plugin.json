@@ -1,10 +1,10 @@
 {
-  "name": "ai-chief-of-staff",
+  "name": "firstmove",
   "version": "0.1.0",
-  "description": "An open-source AI chief of staff: a daily brief across calendar, email, chat, docs, CRM, Jira and GitHub, with memory and an installable dashboard.",
+  "description": "FirstMove, the open-source AI chief of staff: a daily brief across calendar, email, chat, docs, CRM, Jira and GitHub, with memory and an installable dashboard.",
   "author": { "name": "OWNER" },
-  "homepage": "https://github.com/OWNER/ai-chief-of-staff",
-  "repository": "https://github.com/OWNER/ai-chief-of-staff",
+  "homepage": "https://github.com/OWNER/firstmove",
+  "repository": "https://github.com/OWNER/firstmove",
   "license": "MIT",
-  "keywords": ["chief-of-staff", "productivity", "daily-brief", "microsoft-365", "google-workspace", "slack", "jira", "github"]
+  "keywords": ["firstmove", "ai-chief-of-staff", "chief-of-staff", "productivity", "daily-brief", "microsoft-365", "google-workspace", "slack", "jira", "github"]
 }

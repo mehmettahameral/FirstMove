@@ -29,6 +29,9 @@ Dependabot and other bot PRs (unless the user lists them in `include_bots`), dra
 ## Maps to
 `items[]` with `id: github:<owner>/<repo>#<number>`. Extract Jira keys from title and branch name and merge with the Jira item.
 
+## Activity (for standup)
+Authored by the user in the standup period: commits pushed (`author:@me`), PRs opened, merged (`is:pr is:merged author:@me merged:<from>..<to>`), and reviews submitted (`is:pr reviewed-by:@me updated:<from>..<to>`; keep only reviews the user submitted in the period). Kinds: `code`, `reviews`.
+
 ## Settings
 `repos` (list of `owner/repo`), `stale_pr_days` (default 3), `include_bots` (default false).
 

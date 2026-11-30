@@ -1,4 +1,4 @@
-# MCP servers for the Chief of Staff modules, for OpenAI Codex.
+# MCP servers for the FirstMove modules, for OpenAI Codex.
 # Copy the blocks you need into ~/.codex/config.toml (or .codex/config.toml in this repo).
 # Each block's name matches `codex_mcp` in the module's front matter.
 #

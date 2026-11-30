@@ -30,6 +30,9 @@ Field changes with no status, assignee, or due-date change; tickets in Done; bul
 ## Maps to
 `items[]` with `id: jira:<KEY-123>`. The ticket key is the main join key for cross-source linking (PR titles, branches, emails, chat, meeting titles).
 
+## Activity (for standup)
+Tickets the user moved or closed in the standup period: `status CHANGED BY currentUser() DURING ("<from>", "<to>")`, plus tickets the user created or commented on with a decision. Kind: `tickets`.
+
 ## Settings
 `jql_mine` (string), `projects` (list of project keys), `blocked_status` (default `"Blocked"`).
 

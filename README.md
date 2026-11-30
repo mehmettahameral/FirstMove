@@ -1,14 +1,17 @@
-# AI Chief of Staff
+# FirstMove
 
-An open-source chief of staff that reads your calendar, email, chat, docs, CRM, Jira and GitHub every morning and gives you one ranked brief that ends with your **First Move**: the thing to do in the next 30 minutes. It remembers your commitments between days, so it can tell you what keeps slipping.
+**The open-source AI chief of staff for Claude and Codex.**
 
-It runs on **Claude** (as a plugin, a scheduled task, or a cloud routine, with an installable desktop app) and on **OpenAI Codex**. You pick the integrations during setup.
+Every morning, FirstMove reads your calendars, email, chat, docs, CRM, Jira and GitHub, and hands you one ranked brief: what you did yesterday, what's on today, what's blocking you, and your **first move**, the one thing to do in the next 30 minutes. It remembers your commitments between days, so it can tell you what keeps slipping.
+
+Runs on **Claude** (plugin, scheduled task or cloud routine, with an installable desktop app) and **OpenAI Codex**. You choose the integrations during setup.
 
 Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff](https://mattpaige68.substack.com/p/how-i-turned-claude-code-into-my) and [I turned my AI chief of staff into an app](https://mattpaige68.substack.com/p/i-turned-my-ai-chief-of-staff-into). This repo generalises his setup: any mix of Google, Microsoft 365, Slack, Notion, HubSpot, Granola, Jira and GitHub, on more than one agent.
 
 ![Dashboard](docs/dashboard.png)
 
 ## What you get
+- **A standup, written for you**: what you did yesterday, what you'll do today, and what's blocking you, built from your commits, reviews, tickets, messages and meetings. One click copies it for your team channel, or FirstMove can post it. Configurable: position, sources, when a wait counts as a blocker.
 - **A daily brief** with your schedule (conflicts flagged, prep notes), what's due, who is waiting on you, ticket and PR movement, pipeline changes, docs to read, optional industry news, what changed since yesterday, and what keeps slipping.
 - **Memory** in a plain markdown file you can read and edit: commitments, things owed to you, watched threads, risks, patterns.
 - **All your calendars in one day**: work Outlook, client Outlooks, personal Gmail, iCloud. Clashes across them are flagged, and personal calendars can show as "Busy" only. See [`docs/CALENDARS.md`](docs/CALENDARS.md).
@@ -36,17 +39,17 @@ Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff]
 1. Connect your tools in Claude: **Settings → Connectors**.
 2. Install the plugin. In Claude Code:
    ```
-   /plugin marketplace add OWNER/ai-chief-of-staff
-   /plugin install ai-chief-of-staff
+   /plugin marketplace add OWNER/firstmove
+   /plugin install firstmove
    ```
    Or clone the repo and open it in Claude.
-3. Say **"Run the chief of staff setup"**. It asks which tools to connect, checks each one, asks about your VIPs and delivery, writes your config, runs a first brief, and sets up the schedule.
+3. Say **"Run the FirstMove setup"**. It asks which tools to connect, checks each one, asks about your VIPs and delivery, writes your config, runs a first brief, and sets up the schedule.
 
 Running it in the cloud while your laptop is off, and installing the dashboard as an app: see [`adapters/claude/README.md`](adapters/claude/README.md) and [`app/README.md`](app/README.md).
 
 ### Codex
 ```bash
-git clone https://github.com/OWNER/ai-chief-of-staff && cd ai-chief-of-staff
+git clone https://github.com/OWNER/firstmove && cd firstmove
 ./scripts/install-codex.sh
 # copy the MCP servers you need from adapters/codex/config.example.toml into ~/.codex/config.toml
 codex "Run the setup skill"

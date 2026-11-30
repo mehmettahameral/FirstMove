@@ -4,8 +4,8 @@ There are two ways to run it. Both use the same skills.
 
 ## Option A: Claude app (desktop or web) with the plugin
 1. Connect your tools in **Settings → Connectors**: Google Calendar, Gmail, Slack, Notion, HubSpot, Granola, Microsoft 365, Atlassian, GitHub, as needed. Microsoft 365 needs a work or school account, and your admin may need to enable it.
-2. Install the plugin from this repo (in Claude Code: `/plugin marketplace add OWNER/ai-chief-of-staff`, then `/plugin install ai-chief-of-staff`), or upload the `skills/` folders as skills.
-3. In a chat or project with a folder you can keep (your `workspace/`), say **"Run the chief of staff setup"**.
+2. Install the plugin from this repo (in Claude Code: `/plugin marketplace add OWNER/firstmove`, then `/plugin install firstmove`), or upload the `skills/` folders as skills.
+3. In a chat or project with a folder you can keep (your `workspace/`), say **"Run the FirstMove setup"**.
 4. Let the setup skill create the scheduled task. If it can't, create one yourself: weekdays at your chosen time, prompt `Run the daily-brief skill`.
 
 ## Option B: Claude Code routine in the cloud (Matt Paige's original approach)

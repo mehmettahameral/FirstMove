@@ -1,6 +1,6 @@
 # The dashboard app
 
-`index.html` is a single self-contained page that renders any `brief.json`: headline, First Move, a day timeline that flags overlapping meetings, ranked lists, what changed, what keeps slipping, and a drag-and-drop task board. The open-task count shows in the tab title and, when installed, as the app's dock badge.
+`index.html` is a single self-contained page that renders any `brief.json`: headline, First Move, a standup (Yesterday / Today / Blockers, with a Copy standup button), a day timeline that flags overlapping meetings, ranked lists, what changed, what keeps slipping, and a drag-and-drop task board. The open-task count shows in the tab title and, when installed, as the app's dock badge.
 
 It finds a brief in this order:
 1. **Embedded data** between `/*BRIEF-START*/` and `/*BRIEF-END*/` (the Claude app path).

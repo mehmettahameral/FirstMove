@@ -28,6 +28,9 @@ Marketing contact updates, automated sequence emails, deals below `min_deal_valu
 ## Maps to
 `items[]` in `pipeline` or `must_do`, with `id: hubspot:deal:<id>`. Link the deal record.
 
+## Activity (for standup)
+Deals the user moved, and logged calls or emails the user made, in the standup period. Kind: `deals`.
+
 ## Settings
 `pipelines` (list, default all), `min_deal_value` (number, default 0).
 

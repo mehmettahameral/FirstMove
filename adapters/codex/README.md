@@ -20,7 +20,7 @@ Microsoft 365 and Google Workspace use community MCP servers (Claude's own conne
 
 ## 3. Set up
 ```bash
-cd ai-chief-of-staff
+cd firstmove
 codex "Run the setup skill"
 ```
 
@@ -29,7 +29,7 @@ Pick one:
 - **Codex app automations / scheduled tasks**, if your Codex version has them: create a weekday automation in this folder with the prompt `Run the daily-brief skill`.
 - **cron (macOS/Linux)**, using non-interactive mode:
   ```cron
-  45 6 * * 1-5  cd ~/ai-chief-of-staff && codex exec "Run the daily-brief skill" >> workspace/cron.log 2>&1
+  45 6 * * 1-5  cd ~/firstmove && codex exec "Run the daily-brief skill" >> workspace/cron.log 2>&1
   ```
   Check `codex exec --help` for your version's approval and sandbox flags: the run needs network access for the MCP servers and write access to `workspace/`.
 - **Windows Task Scheduler**: run `codex exec "Run the daily-brief skill"` with the repo as the start-in folder.

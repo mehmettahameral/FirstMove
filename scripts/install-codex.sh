@@ -14,7 +14,7 @@ fi
 mkdir -p "$target"
 for skill in "$repo_root"/skills/*/; do
   name="$(basename "$skill")"
-  link="$target/chief-of-staff-$name"
+  link="$target/firstmove-$name"
   if [[ -e "$link" && ! -L "$link" ]]; then
     echo "skip: $link exists and is not a link" >&2
     continue

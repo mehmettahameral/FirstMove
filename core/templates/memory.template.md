@@ -1,4 +1,4 @@
-# Chief of Staff memory
+# FirstMove memory
 
 Written by the agent at the end of every run. Rules live in `core/system-prompt.md` under *Memory protocol*. You can edit this file by hand; the agent will respect your changes.
 

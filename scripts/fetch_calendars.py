@@ -277,7 +277,7 @@ def read_source(cal: dict, env: dict) -> str:
     if not url:
         raise ValueError(f"{var} is not set in workspace/secrets.env")
     url = re.sub(r"^webcals?://", "https://", url.strip(), flags=re.I)
-    req = urllib.request.Request(url, headers={"User-Agent": "chief-of-staff-calendar/1.0", "Accept": "text/calendar"})
+    req = urllib.request.Request(url, headers={"User-Agent": "firstmove-calendar/1.0", "Accept": "text/calendar"})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
             return r.read().decode("utf-8", errors="replace")

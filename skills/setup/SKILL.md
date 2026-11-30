@@ -1,9 +1,9 @@
 ---
 name: setup
-description: Interview the user and configure their AI chief of staff — which tools to connect, VIPs, delivery, schedule. Use on first install, or when the user wants to add, remove, or change an integration.
+description: Interview the user and configure FirstMove, their AI chief of staff — which tools to connect, VIPs, delivery, schedule. Use on first install, or when the user wants to add, remove, or change an integration.
 ---
 
-# Chief of Staff setup
+# FirstMove setup
 
 You are running an **interview** that produces `workspace/config.yaml` and `workspace/memory.md`, then a first brief.
 
@@ -64,9 +64,10 @@ Done when the user confirms the VIP list (an empty list is fine).
 Ask:
 - Sections to keep (default: all those whose modules are enabled).
 - Tone adjustments (default: direct, dry, peer-level).
+- Standup (Yesterday / Today / Blockers): on or off; where it sits (`top`, `after_schedule`, `bottom`); which tools count as "your work" (default: all enabled); when a wait becomes a blocker (default 2 days); and whether to share it to a team channel, as a draft to copy (default) or posted automatically.
 - Delivery: `app` (installed Claude app; see `app/README.md`), `slack`, `teams`, `email`, or `file`, plus a fallback.
 - Schedule: time and weekdays only, or every day.
-Done when `brief`, `delivery`, and `schedule` in config are filled.
+Done when `brief`, `standup`, `delivery`, and `schedule` in config are filled.
 
 ## 7. Write files
 1. Write `workspace/config.yaml` in the shape of `core/templates/config.example.yaml`.

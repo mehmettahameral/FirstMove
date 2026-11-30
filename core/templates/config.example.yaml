@@ -1,4 +1,4 @@
-# Chief of Staff configuration.
+# FirstMove configuration.
 # The setup skill writes your real copy to workspace/config.yaml.
 # You can also copy this file there and edit it by hand.
 
@@ -68,9 +68,24 @@ modules:
 
 brief:
   # Remove a section name to drop it from your brief.
-  sections: [headline, schedule, must_do, needs_response, work_tracking, pipeline, docs, industry, changed_since_yesterday, slipping, first_move]
+  sections: [headline, standup, schedule, must_do, needs_response, work_tracking, pipeline, docs, industry, changed_since_yesterday, slipping, first_move]
   lookback_hours: 24
   lookahead_days: 1
+
+# Standup: what you did, what you'll do, what's blocking you, worked out from your activity.
+standup:
+  enabled: true
+  position: top               # top (under First Move) | after_schedule | bottom
+  lookback: previous_workday  # previous_workday (Monday covers Friday) | last_24h
+  sources: []                 # empty = every enabled module; or e.g. [github, jira, teams]
+  include: [code, reviews, tickets, meetings, docs, messages, deals]
+  max_items: 5                # per column
+  blockers:
+    waiting_days: 2           # a review, answer or promised item this late counts as a blocker
+    include_failing_ci: true
+  share_to: none              # none | slack | teams
+  share_channel: ""           # e.g. "#payments-standup" or "Payments / Standup"
+  share_mode: draft           # draft = you copy or approve it | post = FirstMove posts it for you
 
 delivery:
   primary: app          # app | slack | teams | email | file

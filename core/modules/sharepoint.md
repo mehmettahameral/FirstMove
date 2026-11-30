@@ -26,6 +26,9 @@ Files the user edited themselves, auto-saved versions with no content change, fi
 ## Maps to
 `items[]` in `docs` or `needs_response`, with `id: sharepoint:<driveItemId>`.
 
+## Activity (for standup)
+Documents the user created or meaningfully edited in the standup period (skip auto-saves and single-character edits). Kind: `docs`.
+
 ## Settings
 `sites_to_watch` (list of site names).
 

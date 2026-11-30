@@ -27,6 +27,9 @@ Events marked free (`free: true` in the cache), cancelled events (the script alr
 ## Maps to
 `schedule[]` with `id: ics:<label-slug>:<uid>:<start>` and `calendar: <label>`.
 
+## Activity (for standup)
+Same as `google-calendar.md` *Activity*, for calendars with `show: full` only. Kind: `meetings`.
+
 ## Settings
 Per entry in `calendars`: `url_env` (name of the variable in `workspace/secrets.env`), or `path` (a local `.ics` file, for testing).
 

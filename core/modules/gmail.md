@@ -27,6 +27,9 @@ Newsletters, receipts, notifications from tools covered by other modules (Jira, 
 ## Maps to
 `items[]` in `needs_response`, `must_do`, or `docs`, with `id: gmail:<threadId>`. Offers are drafts ("Draft a reply that ..."), never sends.
 
+## Activity (for standup)
+Emails the user sent in the standup period (`in:sent after:<from> before:<to>`) that delivered something or made a decision. Skip scheduling chatter and one-line acknowledgements. Kind: `messages`.
+
 ## Settings
 `labels_to_watch` (default none), `ignore_senders` (list of addresses or domains).
 

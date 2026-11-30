@@ -43,6 +43,12 @@ def cross_checks(brief: dict) -> list[str]:
     ref = brief.get("first_move", {}).get("item_id")
     if ref and ref not in known:
         errors.append(f"first_move.item_id {ref} not found in schedule or items")
+    st = brief.get("standup") or {}
+    for col in ("yesterday", "today", "blockers"):
+        for n, e in enumerate(st.get(col, [])):
+            ref = e.get("item_id")
+            if ref and ref not in known and col != "yesterday":
+                errors.append(f"standup.{col}[{n}].item_id {ref} not found in schedule or items")
     dupes = [i for i in item_ids if [it.get("id") for it in brief.get("items", [])].count(i) > 1]
     if dupes:
         errors.append(f"duplicate item ids: {sorted(set(dupes))}")

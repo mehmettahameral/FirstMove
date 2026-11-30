@@ -26,6 +26,9 @@ Edits by the user themselves, template pages, pages in archived or private scrat
 ## Maps to
 `items[]` with `id: notion:<pageId>`.
 
+## Activity (for standup)
+Pages the user created or edited, and tasks the user marked done, in the standup period. Kinds: `docs`, `tickets`.
+
 ## Settings
 `databases` (list of database names), `task_status_done` (status values meaning done, default `["Done", "Complete"]`).
 

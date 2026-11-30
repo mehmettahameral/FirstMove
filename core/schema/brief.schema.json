@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/OWNER/ai-chief-of-staff/core/schema/brief.schema.json",
-  "title": "Chief of Staff daily brief",
+  "$id": "https://github.com/OWNER/firstmove/core/schema/brief.schema.json",
+  "title": "FirstMove daily brief",
   "description": "The contract between any agent (Claude, Codex, ...) and any viewer (installed Claude app, local dashboard, Slack/Teams post). Agents write it; viewers only read it.",
   "type": "object",
   "required": [
@@ -266,6 +266,72 @@
     "memory_log": {
       "type": "string",
       "description": "One line summarising what changed in memory this run."
+    },
+    "standup": {
+      "type": "object",
+      "description": "Yesterday / Today / Blockers, from the user's own activity. Present when standup.enabled.",
+      "required": [
+        "period",
+        "yesterday",
+        "today",
+        "blockers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "enum": [
+            "top",
+            "after_schedule",
+            "bottom"
+          ],
+          "default": "top"
+        },
+        "period": {
+          "type": "object",
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "to": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "label": {
+              "type": "string",
+              "description": "How to name the period, e.g. 'Yesterday' or 'Friday'."
+            }
+          }
+        },
+        "yesterday": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/standupEntry"
+          }
+        },
+        "today": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/standupEntry"
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/blocker"
+          },
+          "description": "Empty array means the agent checked and found none."
+        },
+        "copy_text": {
+          "type": "string",
+          "description": "Plain text ready to paste into a standup channel."
+        }
+      }
     }
   },
   "$defs": {
@@ -355,6 +421,61 @@
         "offer": {
           "type": "string",
           "description": "One specific action the agent can do on request."
+        }
+      }
+    },
+    "standupEntry": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string",
+          "description": "id of the related item or meeting, if any."
+        },
+        "sources": {
+          "$ref": "#/$defs/sourceList"
+        },
+        "links": {
+          "$ref": "#/$defs/links"
+        },
+        "carried": {
+          "type": "boolean",
+          "description": "Today only: planned for the previous period but not done."
+        }
+      }
+    },
+    "blocker": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "waiting_on": {
+          "type": "string",
+          "description": "Person, team, or system the user is waiting on."
+        },
+        "since": {
+          "type": "string",
+          "description": "Date the wait started."
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "#/$defs/sourceList"
+        },
+        "links": {
+          "$ref": "#/$defs/links"
         }
       }
     }

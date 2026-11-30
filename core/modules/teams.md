@@ -24,6 +24,9 @@ Same as `slack.md` *Noise*, plus "X joined the team" notices and Planner or Form
 ## Maps to
 `items[]` with `id: teams:<chatOrChannelId>:<messageId>`.
 
+## Activity (for standup)
+Messages the user posted in the standup period that made a decision, delivered something, or unblocked someone; meetings the user attended whose recap shows a decision or an action owned by the user. Kinds: `messages`, `meetings`.
+
 ## Settings
 `channels_to_watch` (list of `Team / Channel`), `ignore_chats` (list).
 

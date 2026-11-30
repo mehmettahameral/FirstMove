@@ -11,6 +11,95 @@
     "why": "It blocks today's release and Dana asked twice.",
     "item_id": "jira:PAY-311"
   },
+  "standup": {
+    "position": "top",
+    "period": {
+      "from": "2026-11-30T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z",
+      "label": "Yesterday"
+    },
+    "yesterday": [
+      {
+        "text": "Merged PR #476 (PAY-305, webhook retries) and deployed it to production",
+        "item_id": "jira:PAY-305",
+        "sources": [
+          "github",
+          "jira"
+        ]
+      },
+      {
+        "text": "Reviewed and approved #471 and #473 for the platform team",
+        "sources": [
+          "github"
+        ]
+      },
+      {
+        "text": "Agreed the 15 Dec SSO target with Mark in the roadmap sync",
+        "sources": [
+          "outlook-calendar",
+          "teams"
+        ]
+      },
+      {
+        "text": "Rewrote slides 3–5 of the Northwind steering deck",
+        "sources": [
+          "sharepoint"
+        ]
+      }
+    ],
+    "today": [
+      {
+        "text": "Review PR #482 (PAY-311) so it makes the 17:00 release",
+        "item_id": "jira:PAY-311",
+        "sources": [
+          "github",
+          "jira"
+        ]
+      },
+      {
+        "text": "Confirm the SSO date with Ines at the 11:00 steering call",
+        "item_id": "cal:steering",
+        "sources": [
+          "outlook-calendar",
+          "outlook-mail"
+        ]
+      },
+      {
+        "text": "Send Lee the load-test numbers",
+        "carried": true,
+        "sources": [
+          "teams"
+        ]
+      },
+      {
+        "text": "Address Lee's two comments on PR #477",
+        "item_id": "github:pr-477",
+        "sources": [
+          "github"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "text": "PAY-298 blocked on the bank sandbox; no owner on the bank side",
+        "waiting_on": "Bank partner",
+        "since": "2026-11-26",
+        "item_id": "jira:PAY-298",
+        "sources": [
+          "jira"
+        ]
+      },
+      {
+        "text": "Q1 hiring headcount answer, promised last Thursday",
+        "waiting_on": "Mark Ellis",
+        "since": "2026-11-26",
+        "sources": [
+          "outlook-mail"
+        ]
+      }
+    ],
+    "copy_text": "Yesterday:\n- Merged PR #476 (PAY-305, webhook retries) and deployed it\n- Reviewed and approved #471 and #473 for the platform team\n- Agreed the 15 Dec SSO target in the roadmap sync\n- Rewrote slides 3–5 of the steering deck\nToday:\n- Review PR #482 (PAY-311) for the 17:00 release\n- Confirm the SSO date at the 11:00 steering call\n- Send Lee the load-test numbers (carried)\n- Address review comments on PR #477\nBlockers:\n- PAY-298 waiting on the bank sandbox since 26 Nov\n- Waiting on Q1 hiring headcount since 26 Nov"
+  },
   "sources": [
     {
       "module": "outlook-calendar",
@@ -65,7 +154,7 @@
     {
       "module": "granola",
       "status": "not_connected",
-      "note": "Run /chief-of-staff:setup to connect, or remove it from modules.enabled."
+      "note": "Run /firstmove:setup to connect, or remove it from modules.enabled."
     },
     {
       "module": "web-news",

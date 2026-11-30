@@ -1,6 +1,6 @@
-# AI Chief of Staff (Codex and other AGENTS.md agents)
+# FirstMove (Codex and other AGENTS.md agents)
 
-This repository is an AI chief of staff. Your instructions for producing a brief live in `core/system-prompt.md`; the integration rules live in `core/modules/`.
+This repository is FirstMove, an open-source AI chief of staff. Your instructions for producing a brief live in `core/system-prompt.md`; the integration rules live in `core/modules/`.
 
 - First run, or the user wants to change integrations: follow `skills/setup/SKILL.md`.
 - The user asks for their brief, or a scheduled run starts: follow `skills/daily-brief/SKILL.md`.

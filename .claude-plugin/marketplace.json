@@ -1,11 +1,11 @@
 {
-  "name": "ai-chief-of-staff",
+  "name": "firstmove",
   "owner": { "name": "OWNER" },
   "plugins": [
     {
-      "name": "ai-chief-of-staff",
+      "name": "firstmove",
       "source": "./",
-      "description": "Daily chief-of-staff brief across your tools, with memory and an installable dashboard."
+      "description": "FirstMove: a daily AI chief-of-staff brief across your tools, with memory and an installable dashboard."
     }
   ]
 }

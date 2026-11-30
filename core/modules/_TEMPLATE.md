@@ -21,6 +21,9 @@ What to skip, even if it is recent.
 ## Maps to
 Which `brief.json` fields and sections items from this source go into, and the `id` format (e.g. `example:<native-id>`).
 
+## Activity (for standup)
+What the user did in this tool during the standup period (see *Standup* in the system prompt), with the query to find it and the `standup.include` kind it counts as. Write "None" if this source never shows the user's own work.
+
 ## Settings
 Keys this module reads from `modules.settings.<module>` in config, with defaults.
 

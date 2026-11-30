@@ -27,6 +27,9 @@ Same as `google-calendar.md` *Noise*.
 ## Maps to
 `schedule[]` with `id: outlook-cal:<eventId>` and `calendar: <label>`; apply the system prompt's *Multiple calendars* rules.
 
+## Activity (for standup)
+Same as `google-calendar.md` *Activity*. Kind: `meetings`.
+
 ## Settings
 None.
 

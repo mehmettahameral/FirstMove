@@ -1,6 +1,6 @@
 ---
 name: daily-brief
-description: Produce the user's chief-of-staff brief — today's schedule, who is waiting on them, work that moved, commitments slipping, and a First Move. Use for the scheduled morning run, or when the user asks for their brief or "what's on today".
+description: Produce the user's FirstMove brief — today's schedule, who is waiting on them, work that moved, commitments slipping, and a First Move. Use for the scheduled morning run, or when the user asks for their brief or "what's on today".
 ---
 
 # Daily brief
