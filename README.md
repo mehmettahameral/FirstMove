@@ -39,7 +39,7 @@ Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff]
 1. Connect your tools in Claude: **Settings → Connectors**.
 2. Install the plugin. In Claude Code:
    ```
-   /plugin marketplace add OWNER/firstmove
+   /plugin marketplace add mehmettahameral/firstmove
    /plugin install firstmove
    ```
    Or clone the repo and open it in Claude.
@@ -49,7 +49,7 @@ Running it in the cloud while your laptop is off, and installing the dashboard a
 
 ### Codex
 ```bash
-git clone https://github.com/OWNER/firstmove && cd firstmove
+git clone https://github.com/mehmettahameral/firstmove && cd firstmove
 ./scripts/install-codex.sh
 # copy the MCP servers you need from adapters/codex/config.example.toml into ~/.codex/config.toml
 codex "Run the setup skill"

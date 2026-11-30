@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/OWNER/firstmove/core/schema/brief.schema.json",
+  "$id": "https://github.com/mehmettahameral/firstmove/core/schema/brief.schema.json",
   "title": "FirstMove daily brief",
   "description": "The contract between any agent (Claude, Codex, ...) and any viewer (installed Claude app, local dashboard, Slack/Teams post). Agents write it; viewers only read it.",
   "type": "object",
