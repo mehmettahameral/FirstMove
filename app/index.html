@@ -22,11 +22,16 @@
     --hour: 56px;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --fog: #121820; --paper: #1A222C; --ink: #E6EBF1; --slate: #97A3B3;
       --line: #2C3744; --teal: #136070; --teal-ink: #EAF4F6;
       --saffron: #F0B43A; --saffron-soft: #3A2F17; --ok: #5DBB8F; --bad: #E2735F;
     }
+  }
+  :root[data-theme="dark"] {
+      --fog: #121820; --paper: #1A222C; --ink: #E6EBF1; --slate: #97A3B3;
+      --line: #2C3744; --teal: #136070; --teal-ink: #EAF4F6;
+      --saffron: #F0B43A; --saffron-soft: #3A2F17; --ok: #5DBB8F; --bad: #E2735F;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -119,7 +124,8 @@
   .it-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 4px; align-items: center; }
   .it-foot .from { color: var(--slate); }
   .offer { border: 0; background: none; padding: 0; color: var(--teal); text-decoration: underline; text-underline-offset: 2px; text-align: left; }
-  @media (prefers-color-scheme: dark) { .offer { color: #7CC4D3; } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .offer { color: #7CC4D3; } }
+  :root[data-theme="dark"] .offer { color: #7CC4D3; }
   .high .it-title::after { content: "Priority"; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--bad); }
 
   /* Changes and slipping */
@@ -486,7 +492,7 @@
   }
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Claude."); }
-    catch { window.prompt("Copy this request:", text); }
+    catch { toast("Copy is blocked here. Select the text and copy it yourself."); }
   }
 
   boot();
