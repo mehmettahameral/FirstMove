@@ -1,0 +1,55 @@
+# MCP servers for the Chief of Staff modules, for OpenAI Codex.
+# Copy the blocks you need into ~/.codex/config.toml (or .codex/config.toml in this repo).
+# Each block's name matches `codex_mcp` in the module's front matter.
+#
+# Remote servers with OAuth: after adding, run `codex mcp login <name>`.
+# Endpoints change. If one fails, check the vendor's MCP docs and open a PR here.
+# Last checked: 2026-11.
+
+# ── Work tracking ──────────────────────────────────────────────
+
+[mcp_servers.github]          # modules: github
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PAT"   # a fine-grained PAT with read access is enough
+
+[mcp_servers.atlassian]       # modules: jira
+url = "https://mcp.atlassian.com/v2/mcp"   # OAuth: codex mcp login atlassian
+
+# ── Chat, docs, CRM ────────────────────────────────────────────
+
+[mcp_servers.slack]           # modules: slack
+url = "https://mcp.slack.com/mcp"          # OAuth; your Slack admin may need to approve it
+
+[mcp_servers.notion]          # modules: notion
+url = "https://mcp.notion.com/mcp"         # OAuth
+
+[mcp_servers.hubspot]         # modules: hubspot
+url = "https://mcp.hubspot.com/"           # VERIFY: see HubSpot's MCP server docs for the current URL
+
+# [mcp_servers.granola]       # modules: granola
+# url = "<see Granola's MCP docs>"         # fill in from Granola's documentation
+
+# ── Google Workspace (community server) ────────────────────────
+# No official Google Workspace MCP server is assumed here. One widely used community option:
+# https://github.com/taylorwilsdon/google_workspace_mcp  — review its code and scopes before use.
+
+# Check flags and auth setup in the server README before enabling.
+# [mcp_servers.google-workspace]   # modules: google-calendar, gmail
+# command = "uvx"
+# args = ["workspace-mcp", "--tools", "gmail", "calendar", "--read-only"]
+# env_vars = ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET"]
+
+# ── Microsoft 365 (community server) ───────────────────────────
+# Claude's Microsoft 365 connector is not available to Codex. One community option that uses
+# Microsoft Graph: https://github.com/softeria/ms-365-mcp-server — review it, and register an
+# Entra app with only the delegated read scopes you need (Calendars.Read, Mail.Read, Chat.Read,
+# ChannelMessage.Read.All, Files.Read.All, Sites.Read.All, Notes.Read for OneNote).
+
+# Check flags and auth setup in the server README before enabling.
+# [mcp_servers.ms365]              # modules: outlook-calendar, outlook-mail, teams, sharepoint
+# command = "npx"
+# args = ["-y", "@softeria/ms-365-mcp-server", "--read-only"]
+
+# [mcp_servers.ms-graph]           # modules: onenote (can be the same server as ms365)
+# command = "npx"
+# args = ["-y", "@softeria/ms-365-mcp-server", "--read-only"]

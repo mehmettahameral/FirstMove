@@ -1,0 +1,11 @@
+{
+  "name": "ai-chief-of-staff",
+  "owner": { "name": "OWNER" },
+  "plugins": [
+    {
+      "name": "ai-chief-of-staff",
+      "source": "./",
+      "description": "Daily chief-of-staff brief across your tools, with memory and an installable dashboard."
+    }
+  ]
+}

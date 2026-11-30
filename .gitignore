@@ -1,0 +1,10 @@
+# Your personal data: config, memory, and briefs.
+# In a PRIVATE copy used by a cloud routine, delete this line so memory persists between runs.
+workspace/
+
+# Codex repo-scoped skill links created by scripts/install-codex.sh
+.agents/
+
+.DS_Store
+__pycache__/
+*.log

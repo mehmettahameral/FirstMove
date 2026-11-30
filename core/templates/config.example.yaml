@@ -1,0 +1,72 @@
+# Chief of Staff configuration.
+# The setup skill writes your real copy to workspace/config.yaml.
+# You can also copy this file there and edit it by hand.
+
+user:
+  name: "Alex Example"
+  role: "Engineering manager, Payments team"
+  company: "Example Ltd"
+  # What should this assistant save you from? Used to rank items.
+  goals:
+    - "Never miss a client commitment"
+    - "Keep the release train unblocked"
+  timezone: "Europe/London"
+  working_hours: { start: "09:00", end: "18:00" }
+  email_addresses: ["alex@example.com"]
+
+# People whose items always surface, ranked first.
+vips:
+  - { name: "Mark Ellis", match: ["mark.ellis@example.com"], why: "Manager" }
+  - { name: "Ines Duarte", match: ["@northwind.com"], why: "Key client CTO" }
+
+modules:
+  # Any file name from core/modules/ (without .md).
+  enabled:
+    - outlook-calendar
+    - outlook-mail
+    - teams
+    - sharepoint
+    - jira
+    - github
+    - hubspot
+    - web-news
+
+  # Per-module settings. Each module file documents its own keys.
+  settings:
+    jira:
+      jql_mine: "assignee = currentUser() AND resolution = Unresolved"
+      projects: ["PAY"]
+    github:
+      repos: ["example/payments", "example/platform"]
+      stale_pr_days: 3
+    slack:
+      channels_to_watch: ["#payments", "#incidents"]
+    teams:
+      channels_to_watch: ["Payments / General"]
+    hubspot:
+      pipelines: ["Enterprise"]
+      min_deal_value: 10000
+    notion:
+      databases: ["Tasks", "Meeting notes"]
+    web-news:
+      topics: ["payments regulation", "open banking"]
+      skip: ["consumer gadget news", "funding rounds under $10M"]
+
+brief:
+  # Remove a section name to drop it from your brief.
+  sections: [headline, schedule, must_do, needs_response, work_tracking, pipeline, docs, industry, changed_since_yesterday, slipping, first_move]
+  lookback_hours: 24
+  lookahead_days: 1
+
+delivery:
+  primary: app          # app | slack | teams | email | file
+  fallback: file
+  slack_channel: "#daily-brief"
+  teams_chat: "self"    # 'self' = your own chat
+  email_to: "alex@example.com"
+  # Claude only: slug or URL of your published dashboard artifact.
+  app_artifact: ""
+
+schedule:
+  weekdays_only: true
+  time: "06:45"

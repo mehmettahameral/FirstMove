@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief</title>
+<style>
+  :root {
+    --fog: #EEF1F4;
+    --paper: #FFFFFF;
+    --ink: #1C2433;
+    --slate: #5D6878;
+    --line: #D3D9E0;
+    --teal: #0F4C5C;
+    --teal-ink: #F2F7F8;
+    --saffron: #E8A317;
+    --saffron-soft: #FCF1DA;
+    --ok: #2F7D5B;
+    --bad: #B3412F;
+    --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --hour: 56px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fog: #121820; --paper: #1A222C; --ink: #E6EBF1; --slate: #97A3B3;
+      --line: #2C3744; --teal: #136070; --teal-ink: #EAF4F6;
+      --saffron: #F0B43A; --saffron-soft: #3A2F17; --ok: #5DBB8F; --bad: #E2735F;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--fog); color: var(--ink);
+    font: 15px/1.5 var(--sans);
+  }
+  a { color: inherit; text-underline-offset: 2px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 28px 64px; }
+
+  /* Top bar: day strip + sources */
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .days button {
+    border: 1px solid transparent; background: none; border-radius: 8px;
+    padding: 4px 10px; color: var(--slate); white-space: nowrap; line-height: 1.25; text-align: left;
+  }
+  .days button b { display: block; font-weight: 600; color: var(--ink); }
+  .days button[aria-current="date"] { border-color: var(--line); background: var(--paper); }
+  .sources { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--slate); }
+  .src { display: inline-flex; align-items: center; gap: 6px; }
+  .src i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .src.failed i { background: var(--bad); }
+  .src.not_connected i, .src.skipped i { background: transparent; border: 1.5px solid var(--slate); }
+
+  .notice {
+    margin-top: 16px; padding: 10px 14px; border-radius: 8px; font-size: 14px;
+    background: var(--saffron-soft); display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .notice label { text-decoration: underline; cursor: pointer; }
+
+  /* Headline */
+  h1 {
+    font: 400 clamp(26px, 3.4vw, 40px)/1.18 var(--serif);
+    letter-spacing: -0.01em; margin: 36px 0 6px; max-width: 30ch; text-wrap: balance;
+  }
+  .when { color: var(--slate); margin: 0; }
+
+  /* First Move: the one loud element */
+  .move {
+    margin: 28px 0 40px; background: var(--teal); color: var(--teal-ink);
+    border-radius: 14px; padding: 22px 26px;
+    display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center;
+  }
+  .move h2 { margin: 0; font: 500 14px/1.3 var(--sans); opacity: .78; }
+  .move p.act { grid-column: 1; margin: 0; font: 400 clamp(20px, 2.4vw, 26px)/1.3 var(--serif); max-width: 46ch; }
+  .move p.why { grid-column: 1; margin: 0; opacity: .82; }
+  .move button {
+    grid-column: 2; grid-row: 1 / span 3; border: 1.5px solid currentColor; background: none;
+    border-radius: 999px; padding: 10px 20px; font-weight: 600;
+  }
+  .move.done { opacity: .6; }
+  .move.done p.act { text-decoration: line-through; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 40px; align-items: start; }
+  section > h2 { font: 600 17px/1.3 var(--sans); margin: 0 0 12px; }
+  section > h2 small { font-weight: 400; color: var(--slate); margin-left: 6px; font-size: 14px; }
+
+  /* Timeline */
+  .timeline { position: relative; margin-left: 44px; border-left: 1px solid var(--line); }
+  .tick { position: absolute; left: -44px; width: 36px; text-align: right; font-size: 12px; color: var(--slate); transform: translateY(-50%); }
+  .tick::after { content: ""; position: absolute; left: 40px; top: 50%; width: 6px; border-top: 1px solid var(--line); }
+  .now { position: absolute; left: -4px; right: 0; border-top: 2px solid var(--bad); }
+  .now::before { content: ""; position: absolute; left: -3px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+  .ev {
+    position: absolute; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--slate);
+    border-radius: 6px; padding: 4px 8px; overflow: hidden; font-size: 13px; line-height: 1.3;
+    text-align: left; width: auto;
+  }
+  .ev b { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev span { color: var(--slate); }
+  .ev.vip { border-left-color: var(--teal); }
+  .ev.conflict { border-color: var(--saffron); border-left-color: var(--saffron); background: var(--saffron-soft); }
+  .ev[aria-expanded="true"] { z-index: 3; height: auto !important; min-height: 60px; box-shadow: 0 6px 20px rgba(28,36,51,.16); }
+  .ev .prep { display: none; margin-top: 4px; color: var(--ink); }
+  .ev[aria-expanded="true"] .prep { display: block; }
+
+  /* Lists */
+  .lists { display: grid; gap: 34px; }
+  ol.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.items li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; }
+  .it-title { font-weight: 600; }
+  .it-title .vipmark { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); margin-right: 8px; vertical-align: 1px; }
+  .it-meta { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--slate); text-align: right; white-space: nowrap; }
+  .it-detail { grid-column: 1 / -1; color: var(--slate); }
+  .it-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 4px; align-items: center; }
+  .it-foot .from { color: var(--slate); }
+  .offer { border: 0; background: none; padding: 0; color: var(--teal); text-decoration: underline; text-underline-offset: 2px; text-align: left; }
+  @media (prefers-color-scheme: dark) { .offer { color: #7CC4D3; } }
+  .high .it-title::after { content: "Priority"; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--bad); }
+
+  /* Changes and slipping */
+  .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+  ul.changes { list-style: none; padding: 0; margin: 0; }
+  ul.changes li { padding: 8px 0 8px 22px; position: relative; }
+  ul.changes li::before { position: absolute; left: 0; top: 8px; width: 16px; text-align: center; color: var(--slate); }
+  ul.changes li.new::before { content: "+"; }
+  ul.changes li.resolved::before { content: "✓"; color: var(--ok); }
+  ul.changes li.unacted::before { content: "○"; }
+  ul.changes li.risk::before { content: "!"; color: var(--saffron); font-weight: 700; }
+  ul.changes li.pattern::before { content: "~"; }
+  .slip { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; }
+  .slip .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .slip .bar i { display: block; height: 100%; background: var(--saffron); }
+  .slip span { color: var(--slate); font-size: 13px; }
+
+  /* Task board */
+  .board { margin-top: 48px; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .col { background: var(--paper); border-radius: 10px; padding: 10px; min-height: 120px; border: 1px solid var(--line); }
+  .col h3 { margin: 2px 4px 10px; font: 600 14px/1.2 var(--sans); display: flex; justify-content: space-between; }
+  .col h3 span { color: var(--slate); font-weight: 400; }
+  .col.over { border-color: var(--teal); }
+  .card { background: var(--fog); border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; cursor: grab; }
+  .card.done { color: var(--slate); text-decoration: line-through; }
+  .card .mv { display: flex; gap: 4px; margin-top: 6px; }
+  .card .mv button { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 0 7px; font-size: 12px; }
+  .empty { color: var(--slate); font-size: 14px; padding: 8px 4px; }
+
+  footer { margin-top: 48px; font-size: 13px; color: var(--slate); display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--fog);
+    padding: 8px 16px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 16px 16px 48px; }
+    .grid, .lower { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr 1fr; }
+    .move { grid-template-columns: 1fr; }
+    .move button { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <nav class="days" aria-label="Past briefs"></nav>
+    <div class="sources" aria-label="Sources"></div>
+  </header>
+  <div id="notice"></div>
+  <main id="main"></main>
+  <footer>
+    <span id="gen"></span>
+    <label>Load a brief.json <input type="file" id="file" accept=".json,application/json"></label>
+  </footer>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!--
+  BRIEF DATA. Agents replace the JSON between the markers with the day's brief
+  (one brief object, or {"history": [brief, ...]} newest last).
+  Use scripts/embed_brief.py rather than editing by hand.
+-->
+<script type="application/json" id="brief-data">
+/*BRIEF-START*/{"schema_version":"1.0","date":"2026-12-01","generated_at":"2026-12-01T06:58:12Z","timezone":"Europe/London","agent":"sample","headline":"Release day for Payments v2: the PR is still waiting on your review, and the client steering call moved to 11:00.","quiet_day":false,"first_move":{"action":"Review PR #482 (PAY-311 refund idempotency) before the 10:00 standup.","why":"It blocks today's release and Dana asked twice.","item_id":"jira:PAY-311"},"sources":[{"module":"outlook-calendar","status":"ok","items":5},{"module":"outlook-mail","status":"ok","items":3},{"module":"teams","status":"ok","items":2},{"module":"jira","status":"ok","items":3},{"module":"github","status":"ok","items":2},{"module":"hubspot","status":"ok","items":1},{"module":"sharepoint","status":"ok","items":1},{"module":"granola","status":"not_connected","note":"Run /chief-of-staff:setup to connect, or remove it from modules.enabled."},{"module":"web-news","status":"ok","items":1}],"schedule":[{"id":"cal:standup","title":"Payments standup","start":"2026-12-01T10:00:00Z","end":"2026-12-01T10:15:00Z","attendees":["Dana Kowalski","Sam Okafor","you"],"prep":"Say whether PAY-311 makes the release cut.","links":[{"label":"PAY board","url":"https://example.atlassian.net/jira/software/projects/PAY/boards/1"}],"sources":["outlook-calendar","jira"]},{"id":"cal:steering","title":"Northwind steering call (moved from 14:00)","start":"2026-12-01T11:00:00Z","end":"2026-12-01T12:00:00Z","attendees":["Ines Duarte (Northwind CTO)","Mark Ellis","you"],"vip":true,"prep":"Ines will ask about the SSO date; last promise was 15 Dec.","conflict_with":["cal:arch-review"],"links":[{"label":"Steering deck","url":"https://example.sharepoint.com/sites/northwind/steering-dec.pptx"}],"sources":["outlook-calendar","sharepoint","hubspot"]},{"id":"cal:arch-review","title":"Architecture review: event bus","start":"2026-12-01T11:30:00Z","end":"2026-12-01T12:30:00Z","attendees":["Platform guild"],"prep":"Overlaps the steering call. Send comments async or decline.","conflict_with":["cal:steering"],"sources":["outlook-calendar"]},{"id":"cal:1on1","title":"1:1 with Mark","start":"2026-12-01T15:00:00Z","end":"2026-12-01T15:30:00Z","attendees":["Mark Ellis"],"vip":true,"prep":"He owes you the Q1 hiring headcount answer (carried 4 days).","sources":["outlook-calendar"]},{"id":"cal:focus","title":"Focus: release","start":"2026-12-01T16:00:00Z","end":"2026-12-01T17:30:00Z","sources":["outlook-calendar"]}],"items":[{"id":"jira:PAY-311","section":"must_do","title":"Review PR #482: refund idempotency (PAY-311)","detail":"CI green, 2 approvals needed, you are the second. Blocks the 17:00 release.","priority":"high","from":"Dana Kowalski","due":"2026-12-01T10:00:00Z","links":[{"label":"PR #482","url":"https://github.com/example/payments/pull/482"},{"label":"PAY-311","url":"https://example.atlassian.net/browse/PAY-311"}],"sources":["github","jira","teams"],"offer":"Summarise the diff and list risky changes before you open it."},{"id":"outlook:northwind-sso","section":"needs_response","title":"Ines asks for a firm SSO go-live date","detail":"Sent yesterday 18:40. Answer before the 11:00 call or in it.","priority":"high","vip":true,"from":"Ines Duarte","waiting_since":"2026-11-30T18:40:00Z","sources":["outlook-mail","hubspot"],"offer":"Draft a reply confirming 15 Dec with the two dependencies named."},{"id":"teams:sam-dm","section":"needs_response","title":"Sam: can he take the on-call swap on Thursday?","from":"Sam Okafor","waiting_since":"2026-11-29T16:05:00Z","sources":["teams"],"offer":"Draft a yes with the handover checklist."},{"id":"jira:PAY-298","section":"work_tracking","title":"PAY-298 moved to Blocked: waiting on the bank sandbox","detail":"Blocked 3 days; no owner on the external dependency.","sources":["jira"]},{"id":"github:pr-477","section":"work_tracking","title":"Your PR #477 has requested changes from Lee","detail":"2 comments, both on error handling.","links":[{"label":"PR #477","url":"https://github.com/example/payments/pull/477"}],"sources":["github"]},{"id":"hubspot:northwind-renewal","section":"pipeline","title":"Northwind renewal moved to Negotiation (£180k)","detail":"Close date 20 Dec depends on the SSO commitment.","vip":true,"sources":["hubspot"]},{"id":"sharepoint:steering-deck","section":"docs","title":"Steering deck edited by Mark last night","detail":"Slide 6 now shows SSO as 'at risk'. Check before 11:00.","links":[{"label":"Deck","url":"https://example.sharepoint.com/sites/northwind/steering-dec.pptx"}],"sources":["sharepoint"]},{"id":"news:eu-psd3","section":"industry","title":"EU PSD3 text finalised: strong customer authentication changes","detail":"Relevant to the refund flow; affects 2027 roadmap, not today.","priority":"low","sources":["web-news"]}],"changed_since_yesterday":[{"kind":"new","text":"Steering call moved from 14:00 to 11:00 and now clashes with the architecture review.","item_id":"cal:steering"},{"kind":"risk","text":"Mark marked SSO 'at risk' in the deck while the email to Ines still says 15 Dec.","item_id":"outlook:northwind-sso"},{"kind":"resolved","text":"PAY-305 deployed; removed from watched items."},{"kind":"unacted","text":"You promised Lee the load-test numbers on Friday; nothing sent yet."}],"slipping":[{"id":"mem:hiring-headcount","title":"Q1 hiring headcount answer from Mark","first_seen":"2026-11-26","days_carried":4,"sources":["outlook-mail"]},{"id":"mem:load-test","title":"Send Lee the load-test numbers","first_seen":"2026-11-27","days_carried":3,"sources":["teams"]}],"memory_log":"Added 2 commitments, resolved PAY-305, Granola still not connected."}/*BRIEF-END*/
+</script>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+  };
+  const SECTIONS = [
+    ["must_do", "Must do today"],
+    ["needs_response", "Needs my response"],
+    ["work_tracking", "Work tracking"],
+    ["pipeline", "Pipeline"],
+    ["docs", "Docs to read"],
+    ["industry", "Industry pulse"],
+  ];
+  const COLS = [["today", "Today"], ["next", "Next"], ["waiting", "Waiting"], ["done", "Done"]];
+
+  let history = [];   // briefs, oldest first
+  let current = null;
+
+  // ---------- loading ----------
+  function readEmbedded() {
+    const raw = $("#brief-data").textContent;
+    const m = raw.match(/\/\*BRIEF-START\*\/([\s\S]*)\/\*BRIEF-END\*\//);
+    try { return JSON.parse(m ? m[1] : raw); } catch { return null; }
+  }
+  function normalise(data) {
+    if (!data) return [];
+    const list = Array.isArray(data.history) ? data.history : [data];
+    return list.filter(b => b && b.date && b.headline);
+  }
+  async function tryFetch() {
+    if (!/^https?:$/.test(location.protocol)) return null;
+    try {
+      const r = await fetch("/workspace/briefs/latest.json", { cache: "no-store" });
+      return r.ok ? await r.json() : null;
+    } catch { return null; }
+  }
+  function remember(list) {
+    const saved = store.get("cos:history", {});
+    for (const b of list) if (b.agent !== "sample") saved[b.date] = b;
+    const dates = Object.keys(saved).sort().slice(-14);
+    const trimmed = Object.fromEntries(dates.map(d => [d, saved[d]]));
+    store.set("cos:history", trimmed);
+    return trimmed;
+  }
+  function useBriefs(list, note) {
+    const saved = remember(list);
+    const byDate = { ...saved };
+    for (const b of list) byDate[b.date] = b;
+    history = Object.keys(byDate).sort().map(d => byDate[d]);
+    current = list.length ? list[list.length - 1] : history[history.length - 1];
+    renderNotice(note);
+    render();
+  }
+
+  async function boot() {
+    const embedded = normalise(readEmbedded());
+    const isSample = embedded.length && embedded.every(b => b.agent === "sample");
+    if (embedded.length && !isSample) return useBriefs(embedded);
+    const fetched = normalise(await tryFetch());
+    if (fetched.length) return useBriefs(fetched);
+    const saved = Object.values(store.get("cos:history", {}));
+    if (saved.length) return useBriefs(saved.sort((a, b) => a.date.localeCompare(b.date)), "Showing your last saved brief. Today's has not arrived yet.");
+    useBriefs(embedded, "This is a sample brief. Run the daily-brief skill, or load a brief.json below, to see yours.");
+  }
+
+  $("#file").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try { useBriefs(normalise(JSON.parse(await f.text()))); toast("Brief loaded"); }
+    catch { toast("That file is not a valid brief.json"); }
+  });
+
+  // ---------- time helpers ----------
+  function tzParts(iso, tz) {
+    const d = new Date(iso);
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(d).map(x => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, h: +p.hour, m: +p.minute };
+  }
+  const hm = (iso, tz) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const dayLabel = (date, opts) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...opts }).format(new Date(date + "T12:00:00Z"));
+  function ago(iso) {
+    if (!iso) return "";
+    const h = Math.round((Date.now() - new Date(iso)) / 36e5);
+    if (isNaN(h) || h < 0) return "";
+    return h < 1 ? "waiting <1h" : h < 48 ? `waiting ${h}h` : `waiting ${Math.round(h / 24)}d`;
+  }
+
+  // ---------- render ----------
+  function renderNotice(note) {
+    $("#notice").innerHTML = note ? `<div class="notice">${esc(note)}</div>` : "";
+  }
+
+  function render() {
+    const b = current;
+    if (!b) { $("#main").innerHTML = `<p class="empty">No brief yet. Run the daily-brief skill, or load a brief.json below.</p>`; return; }
+    const tz = b.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    // Day strip
+    $(".days").innerHTML = history.map(h => `
+      <button type="button" data-date="${esc(h.date)}" ${h === b ? 'aria-current="date"' : ""}>
+        <b>${esc(dayLabel(h.date, { weekday: "short" }))}</b>${esc(dayLabel(h.date, { day: "numeric", month: "short" }))}
+      </button>`).join("");
+    $(".days").querySelectorAll("button").forEach(btn => btn.onclick = () => {
+      current = history.find(h => h.date === btn.dataset.date); render();
+    });
+
+    // Sources
+    $(".sources").innerHTML = (b.sources || []).map(s => `
+      <span class="src ${esc(s.status)}" title="${esc(s.note || s.status)}"><i></i>${esc(s.module)}${s.status !== "ok" ? ` (${esc(s.status.replace("_", " "))})` : ""}</span>`).join("");
+
+    const items = b.items || [];
+    const fm = b.first_move || {};
+    const doneKey = `cos:move:${b.date}`;
+    const moveDone = store.get(doneKey, false);
+
+    $("#main").innerHTML = `
+      <h1>${esc(b.headline)}</h1>
+      <p class="when">${esc(dayLabel(b.date, { weekday: "long", day: "numeric", month: "long" }))}${b.quiet_day ? ". A quiet day." : ""}</p>
+      ${fm.action ? `
+      <section class="move ${moveDone ? "done" : ""}" aria-label="First move">
+        <h2>First move</h2>
+        <p class="act">${esc(fm.action)}</p>
+        ${fm.why ? `<p class="why">${esc(fm.why)}</p>` : ""}
+        <button type="button" id="moveBtn">${moveDone ? "Undo" : "Mark done"}</button>
+      </section>` : ""}
+      <div class="grid">
+        <section aria-label="Schedule">
+          <h2>Schedule <small>${(b.schedule || []).length} meetings</small></h2>
+          ${timeline(b.schedule || [], tz, b.date)}
+        </section>
+        <div class="lists">
+          ${SECTIONS.map(([key, label]) => {
+            const list = items.filter(i => i.section === key);
+            if (!list.length) return "";
+            return `<section aria-label="${label}"><h2>${label} <small>${list.length}</small></h2>
+              <ol class="items">${list.map(itemRow).join("")}</ol></section>`;
+          }).join("") || `<p class="empty">Nothing needs you from your tools today.</p>`}
+        </div>
+      </div>
+      ${lower(b)}
+      ${board(b)}
+    `;
+
+    const mb = $("#moveBtn");
+    if (mb) mb.onclick = () => { store.set(doneKey, !moveDone); render(); };
+    $("#main").querySelectorAll(".ev").forEach(ev => ev.onclick = () => {
+      const open = ev.getAttribute("aria-expanded") === "true";
+      $("#main").querySelectorAll(".ev").forEach(e => e.setAttribute("aria-expanded", "false"));
+      ev.setAttribute("aria-expanded", String(!open));
+    });
+    $("#main").querySelectorAll(".offer").forEach(btn => btn.onclick = () => copy(btn.dataset.prompt));
+    wireBoard(b);
+    $("#gen").textContent = b.generated_at ? `Generated ${new Date(b.generated_at).toLocaleString("en-GB", { timeZone: tz, dateStyle: "medium", timeStyle: "short" })}${b.agent ? ` by ${b.agent}` : ""}` : "";
+    updateBadge(b);
+  }
+
+  function itemRow(i) {
+    const meta = i.due ? `due ${esc(/T/.test(i.due) ? hm(i.due, current.timezone) : dayLabel(i.due, { day: "numeric", month: "short" }))}` : esc(ago(i.waiting_since));
+    const links = (i.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Open")}</a>`).join("");
+    const prompt = i.offer ? `${i.offer}\n\nContext: ${i.title}${i.detail ? ` — ${i.detail}` : ""}${i.from ? ` (from ${i.from})` : ""}` : "";
+    return `<li class="${i.priority === "high" ? "high" : ""}">
+      <span class="it-title">${i.vip ? '<span class="vipmark" title="VIP"></span>' : ""}${esc(i.title)}</span>
+      <span class="it-meta">${meta}</span>
+      ${i.detail ? `<span class="it-detail">${esc(i.detail)}</span>` : ""}
+      <span class="it-foot">
+        ${i.from ? `<span class="from">${esc(i.from)}</span>` : ""}
+        ${links}
+        ${i.offer ? `<button type="button" class="offer" data-prompt="${esc(prompt)}" title="Copies a request you can paste to Claude">${esc(i.offer)}</button>` : ""}
+      </span></li>`;
+  }
+
+  function timeline(events, tz, date) {
+    if (!events.length) return `<p class="empty">No meetings today.</p>`;
+    const ev = events.map(e => {
+      const s = tzParts(e.start, tz), en = tzParts(e.end, tz);
+      const start = s.h + s.m / 60, end = en.date > s.date ? 24 : en.h + en.m / 60;
+      return { e, start, end: Math.max(end, start + 0.25) };
+    }).sort((a, b) => a.start - b.start);
+    const lo = Math.min(8, Math.floor(Math.min(...ev.map(x => x.start))));
+    const hi = Math.max(18, Math.ceil(Math.max(...ev.map(x => x.end))));
+    // lane assignment for overlaps
+    const lanesEnd = [];
+    ev.forEach(x => {
+      let lane = lanesEnd.findIndex(t => t <= x.start + 1e-6);
+      if (lane === -1) { lane = lanesEnd.length; lanesEnd.push(0); }
+      lanesEnd[lane] = x.end; x.lane = lane;
+    });
+    ev.forEach(x => {
+      x.cols = 1 + Math.max(...ev.filter(y => y.start < x.end && y.end > x.start).map(y => y.lane));
+    });
+    let html = `<div class="timeline" style="height:${(hi - lo) * 56}px">`;
+    for (let h = lo; h <= hi; h++) html += `<span class="tick" style="top:${(h - lo) * 56}px">${String(h).padStart(2, "0")}:00</span>`;
+    const now = tzParts(new Date().toISOString(), tz);
+    if (now.date === date) {
+      const t = now.h + now.m / 60;
+      if (t >= lo && t <= hi) html += `<span class="now" style="top:${(t - lo) * 56}px" title="Now"></span>`;
+    }
+    for (const x of ev) {
+      const e = x.e, w = 100 / x.cols;
+      const cls = ["ev", e.vip ? "vip" : "", (e.conflict_with || []).length ? "conflict" : ""].join(" ");
+      html += `<button type="button" class="${cls}" aria-expanded="false"
+        style="top:${(x.start - lo) * 56 + 1}px;height:${Math.max((x.end - x.start) * 56 - 3, 22)}px;left:calc(${x.lane * w}% + 8px);width:calc(${w}% - 12px)">
+        <b>${esc(e.title)}</b><span>${esc(hm(e.start, tz))}–${esc(hm(e.end, tz))}${(e.conflict_with || []).length ? ", overlaps" : ""}</span>
+        <span class="prep">${e.prep ? esc(e.prep) : ""}${(e.attendees || []).length ? `<br><span>${esc(e.attendees.join(", "))}</span>` : ""}</span>
+      </button>`;
+    }
+    return html + "</div>";
+  }
+
+  function lower(b) {
+    const ch = b.changed_since_yesterday || [], sl = b.slipping || [];
+    if (!ch.length && !sl.length) return "";
+    const max = Math.max(7, ...sl.map(s => s.days_carried));
+    return `<div class="lower">
+      ${ch.length ? `<section aria-label="Changed since yesterday"><h2>Changed since yesterday</h2>
+        <ul class="changes">${ch.map(c => `<li class="${esc(c.kind)}">${esc(c.text)}</li>`).join("")}</ul></section>` : "<div></div>"}
+      ${sl.length ? `<section aria-label="Keeps slipping"><h2>Keeps slipping</h2>
+        ${sl.map(s => `<div class="slip"><strong>${esc(s.title)}</strong><span>${s.days_carried} days</span>
+          <div class="bar" role="img" aria-label="${s.days_carried} days carried"><i style="width:${Math.min(100, s.days_carried / max * 100)}%"></i></div></div>`).join("")}
+      </section>` : ""}
+    </div>`;
+  }
+
+  // ---------- task board ----------
+  function boardState(b) {
+    const key = `cos:board:${b.date}`;
+    const state = store.get(key, null);
+    if (state) return state;
+    const seed = {};
+    (b.items || []).forEach(i => {
+      if (i.section === "must_do") seed[i.id] = "today";
+      else if (i.section === "needs_response") seed[i.id] = i.vip || i.priority === "high" ? "today" : "next";
+      else if (i.section === "work_tracking") seed[i.id] = "next";
+    });
+    (b.slipping || []).forEach(s => { seed[s.id] = "waiting"; });
+    return seed;
+  }
+  function boardTitles(b) {
+    const t = {};
+    (b.items || []).forEach(i => t[i.id] = i.title);
+    (b.slipping || []).forEach(s => t[s.id] = s.title);
+    return t;
+  }
+  function board(b) {
+    const state = boardState(b), titles = boardTitles(b);
+    const ids = Object.keys(state).filter(id => titles[id]);
+    if (!ids.length) return "";
+    return `<section class="board" aria-label="Task board"><h2>Task board <small>drag cards, or use the arrows</small></h2>
+      <div class="cols">${COLS.map(([c, label], ci) => {
+        const mine = ids.filter(id => state[id] === c);
+        return `<div class="col" data-col="${c}"><h3>${label}<span>${mine.length}</span></h3>
+          ${mine.map(id => `<div class="card ${c === "done" ? "done" : ""}" draggable="true" data-id="${esc(id)}">${esc(titles[id])}
+            <div class="mv">${ci > 0 ? `<button type="button" data-to="${COLS[ci - 1][0]}" aria-label="Move to ${COLS[ci - 1][1]}">‹</button>` : ""}${ci < COLS.length - 1 ? `<button type="button" data-to="${COLS[ci + 1][0]}" aria-label="Move to ${COLS[ci + 1][1]}">›</button>` : ""}</div></div>`).join("")
+          || `<p class="empty">Nothing here.</p>`}</div>`;
+      }).join("")}</div></section>`;
+  }
+  function moveCard(b, id, to) {
+    const state = boardState(b);
+    state[id] = to;
+    store.set(`cos:board:${b.date}`, state);
+    render();
+  }
+  function wireBoard(b) {
+    $("#main").querySelectorAll(".card").forEach(card => {
+      card.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", card.dataset.id));
+      card.querySelectorAll("button[data-to]").forEach(btn => btn.onclick = () => moveCard(b, card.dataset.id, btn.dataset.to));
+    });
+    $("#main").querySelectorAll(".col").forEach(col => {
+      col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("over"); });
+      col.addEventListener("dragleave", () => col.classList.remove("over"));
+      col.addEventListener("drop", e => { e.preventDefault(); moveCard(b, e.dataTransfer.getData("text/plain"), col.dataset.col); });
+    });
+  }
+
+  function updateBadge(b) {
+    const state = boardState(b), titles = boardTitles(b);
+    const open = Object.keys(state).filter(id => titles[id] && state[id] !== "done").length;
+    document.title = open ? `(${open}) Brief` : "Brief";
+    try { if (navigator.setAppBadge) open ? navigator.setAppBadge(open) : navigator.clearAppBadge(); } catch { /* not supported */ }
+  }
+
+  // ---------- small utils ----------
+  let toastTimer;
+  function toast(msg) {
+    const t = $(".toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Claude."); }
+    catch { window.prompt("Copy this request:", text); }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

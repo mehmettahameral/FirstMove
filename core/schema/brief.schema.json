@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OWNER/ai-chief-of-staff/core/schema/brief.schema.json",
+  "title": "Chief of Staff daily brief",
+  "description": "The contract between any agent (Claude, Codex, ...) and any viewer (installed Claude app, local dashboard, Slack/Teams post). Agents write it; viewers only read it.",
+  "type": "object",
+  "required": ["schema_version", "date", "generated_at", "timezone", "headline", "first_move", "sources", "schedule", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "date": { "type": "string", "format": "date", "description": "The day the brief is for, in the user's timezone." },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "timezone": { "type": "string", "description": "IANA name, e.g. Europe/London." },
+    "agent": { "type": "string", "description": "What produced the brief, e.g. 'claude-routine' or 'codex'." },
+    "headline": { "type": "string", "maxLength": 200 },
+    "quiet_day": { "type": "boolean", "default": false },
+    "first_move": {
+      "type": "object",
+      "required": ["action"],
+      "additionalProperties": false,
+      "properties": {
+        "action": { "type": "string" },
+        "why": { "type": "string" },
+        "item_id": { "type": "string", "description": "id of the item or meeting this refers to." }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "One entry per enabled module, plus 'delivery' if delivery fell back.",
+      "items": {
+        "type": "object",
+        "required": ["module", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "module": { "type": "string" },
+          "status": { "enum": ["ok", "failed", "not_connected", "skipped"] },
+          "items": { "type": "integer", "minimum": 0 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "start": { "type": "string", "format": "date-time" },
+          "end": { "type": "string", "format": "date-time" },
+          "location": { "type": "string" },
+          "attendees": { "type": "array", "items": { "type": "string" } },
+          "vip": { "type": "boolean" },
+          "prep": { "type": "string", "description": "One line: what to know or bring." },
+          "conflict_with": { "type": "array", "items": { "type": "string" } },
+          "links": { "$ref": "#/$defs/links" },
+          "sources": { "$ref": "#/$defs/sourceList" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "changed_since_yesterday": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["new", "resolved", "unacted", "risk", "pattern"] },
+          "text": { "type": "string" },
+          "item_id": { "type": "string" }
+        }
+      }
+    },
+    "slipping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "first_seen", "days_carried"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "first_seen": { "type": "string", "format": "date" },
+          "days_carried": { "type": "integer", "minimum": 0 },
+          "sources": { "$ref": "#/$defs/sourceList" }
+        }
+      }
+    },
+    "memory_log": { "type": "string", "description": "One line summarising what changed in memory this run." }
+  },
+  "$defs": {
+    "sourceList": { "type": "array", "items": { "type": "string" }, "description": "Module names, e.g. ['jira', 'github']." },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "section", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "Stable across runs where possible, e.g. 'jira:ABC-123' or 'gmail:thread-id'." },
+        "section": { "enum": ["must_do", "needs_response", "work_tracking", "pipeline", "docs", "industry"] },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "priority": { "enum": ["high", "normal", "low"], "default": "normal" },
+        "vip": { "type": "boolean" },
+        "from": { "type": "string", "description": "Person or system the item comes from." },
+        "due": { "type": "string", "description": "Date or date-time." },
+        "waiting_since": { "type": "string", "description": "Date or date-time the other party started waiting." },
+        "links": { "$ref": "#/$defs/links" },
+        "sources": { "$ref": "#/$defs/sourceList" },
+        "offer": { "type": "string", "description": "One specific action the agent can do on request." }
+      }
+    }
+  }
+}
