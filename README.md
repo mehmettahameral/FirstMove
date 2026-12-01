@@ -37,12 +37,14 @@ Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff]
 
 ### Claude
 1. Connect your tools in Claude: **Settings → Connectors**.
-2. Install the plugin. In Claude Code:
-   ```
-   /plugin install firstmove --marketplace mehmettahameral/firstmove
-   ```
-   On Claude Code versions before 2.1.275, run `/plugin marketplace add mehmettahameral/firstmove` first, then `/plugin install firstmove`.
-   Or clone the repo and open it in Claude.
+2. Install the plugin. Pick where you use Claude:
+   - **Claude app (desktop or web) / Cowork:** Customize → Plugins → **+** next to *Personal plugins* → *Add marketplace* → *Add from a repository* → paste `https://github.com/mehmettahameral/FirstMove`. Then install **FirstMove** from that marketplace.
+   - **Claude Code (terminal, or the desktop app's Code tab in a local session):** run these two commands inside Claude Code:
+     ```
+     /plugin marketplace add mehmettahameral/FirstMove
+     /plugin install firstmove@firstmove
+     ```
+     On Claude Code 2.1.275 or later you can do it in one step from your shell: `claude plugin install firstmove --marketplace mehmettahameral/FirstMove`.
 3. Say **"Run the FirstMove setup"**. It asks which tools to connect, checks each one, asks about your VIPs and delivery, writes your config, runs a first brief, and sets up the schedule.
 
 Running it in the cloud while your laptop is off, and installing the dashboard as an app: see [`adapters/claude/README.md`](adapters/claude/README.md) and [`app/README.md`](app/README.md).
