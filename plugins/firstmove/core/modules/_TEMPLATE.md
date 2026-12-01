@@ -2,7 +2,6 @@
 module: example-tool          # file name without .md; used in config and in brief.json `sources`
 category: work-tracking       # calendar | email | chat | meeting-notes | docs | work-tracking | crm | news | other
 claude_connector: "Example"   # name in Claude's connector directory, or "none"
-codex_mcp: example            # key in adapters/codex/config.example.toml, or "none"
 ---
 
 # Example Tool

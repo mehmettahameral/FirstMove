@@ -2,7 +2,6 @@
 module: web-news
 category: news
 claude_connector: "none (built-in web search)"
-codex_mcp: none
 ---
 
 # Industry Pulse (web news)

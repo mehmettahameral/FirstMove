@@ -1,7 +1,7 @@
 {
   "name": "firstmove",
   "displayName": "FirstMove",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "FirstMove, the open-source AI chief of staff: a daily brief and standup across your calendars, email, chat, docs, CRM, Jira and GitHub, with memory of your commitments.",
   "author": {
     "name": "Mehmet Taha Meral",

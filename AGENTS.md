@@ -5,7 +5,8 @@ This repository is FirstMove, an open-source AI chief of staff. Your instruction
 - First run, or the user wants to change integrations: follow `plugins/firstmove/skills/setup/SKILL.md`.
 - The user asks for their brief, or a scheduled run starts: follow `plugins/firstmove/skills/daily-brief/SKILL.md`.
 - Personal data lives in `workspace/` (config, memory, briefs). Read it freely; it is gitignored in the public template. Never print, copy, or commit `workspace/calendar-links.yaml`: it holds private calendar links.
-- Codex connects to tools through the MCP servers in `~/.codex/config.toml`. The server each module needs is its `codex_mcp` value; examples are in `adapters/codex/config.example.toml`.
+- Codex connects to tools through the MCP servers in `~/.codex/config.toml`. `adapters/codex/config.example.toml` lists the server for each module (`# modules:` comment on each block). In `workspace/config.yaml`, calendars read through those servers use `via: connector`.
+- The plugin folder never names MCP servers or tells anyone to add one: the Claude plugin directory refuses plugin text that adds an undeclared server. Keep all server setup in `adapters/`.
 
 When changing this repository itself (not running a brief): keep `plugins/firstmove/core/schema/brief.schema.json` backward compatible, add new integrations by copying `plugins/firstmove/core/modules/_TEMPLATE.md`, run `python3 scripts/validate_brief.py plugins/firstmove/core/schema/example-brief.json` after schema changes, and `python3 -m unittest discover tests` after changing scripts.
 

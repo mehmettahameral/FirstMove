@@ -2,7 +2,6 @@
 module: granola
 category: meeting-notes
 claude_connector: "Granola"
-codex_mcp: granola
 ---
 
 # Granola

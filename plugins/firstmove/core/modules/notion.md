@@ -2,7 +2,6 @@
 module: notion
 category: docs
 claude_connector: "Notion"
-codex_mcp: notion
 ---
 
 # Notion

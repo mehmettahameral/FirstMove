@@ -2,7 +2,6 @@
 module: ics-calendar
 category: calendar
 claude_connector: "none (needs the FirstMove toolkit)"
-codex_mcp: none
 ---
 
 # Calendar subscription links (iCloud, extra Google and Outlook accounts)

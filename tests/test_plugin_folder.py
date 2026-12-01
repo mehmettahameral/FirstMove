@@ -16,6 +16,8 @@ ALLOWED_SUFFIXES = {".md", ".json", ".yaml", ".yml", ".png"}
 ALLOWED_NAMES = {"LICENSE", ".gitignore"}
 FORBIDDEN_NAMES = {"claude.md", "claude.local.md", "agents.md", ".mcp.json", "hooks.json", ".ds_store", "thumbs.db"}
 # Download-and-run commands, and reading credentials from the user's environment.
+# Plugin text must not tell anyone to add an MCP server the plugin doesn't declare.
+SERVER_TEXT = re.compile(r"(?i)\bmcp\b|codex_mcp|config\.toml|custom connector|graph api")
 RISKY_TEXT = re.compile(r"\b(npx|uvx|bunx|pipx run|pip install|npm install|git clone|curl |wget )|\$\{?[A-Z][A-Z0-9_]{2,}\}?|os\.environ|process\.env")
 
 
@@ -47,6 +49,8 @@ class PluginFolder(unittest.TestCase):
                 problems.append(f"{rel}: starts with #!")
             if len(raw) > 256 * 1024:
                 problems.append(f"{rel}: over 256 KiB")
+            for m in SERVER_TEXT.finditer(text):
+                problems.append(f"{rel}: server setup text '{m.group(0)}'")
             for m in RISKY_TEXT.finditer(text):
                 problems.append(f"{rel}: '{m.group(0)}'")
             if re.search(r"`[^`\n]*\.(png|jpe?g|gif|webp)`", text):

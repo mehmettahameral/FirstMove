@@ -2,7 +2,6 @@
 module: teams
 category: chat
 claude_connector: "Microsoft 365"
-codex_mcp: ms365
 ---
 
 # Microsoft Teams

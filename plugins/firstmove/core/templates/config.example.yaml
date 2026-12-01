@@ -21,7 +21,7 @@ vips:
 
 # Every calendar you want in the brief. Add as many as you like, from any account.
 # provider: google | outlook | icloud | ics
-# via:      connector (Claude connector) | mcp (Codex MCP server) | ics (subscription link)
+# via:      connector (the account you connected for that provider) | ics (subscription link)
 # show:     full (titles and attendees) | busy_only (appears as "Busy", e.g. a personal calendar)
 # For via: ics (needs the FirstMove toolkit), put each private link in workspace/calendar-links.yaml
 # as `<short-name>: <link>` and set `link: <short-name>` here. How to get the links: docs/CALENDARS.md

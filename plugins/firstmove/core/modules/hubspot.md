@@ -2,7 +2,6 @@
 module: hubspot
 category: crm
 claude_connector: "HubSpot"
-codex_mcp: hubspot
 ---
 
 # HubSpot

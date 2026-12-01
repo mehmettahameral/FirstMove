@@ -2,7 +2,6 @@
 module: jira
 category: work-tracking
 claude_connector: "Atlassian"
-codex_mcp: atlassian
 ---
 
 # Jira

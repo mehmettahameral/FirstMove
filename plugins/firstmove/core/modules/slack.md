@@ -2,7 +2,6 @@
 module: slack
 category: chat
 claude_connector: "Slack"
-codex_mcp: slack
 ---
 
 # Slack

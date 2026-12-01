@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "FirstMove: the open-source AI chief of staff for Claude and Codex. A daily brief and standup across your calendars, email, chat, docs, Jira and GitHub.",
-    "version": "0.3.2"
+    "version": "0.3.3"
   },
   "plugins": [
     {

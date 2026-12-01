@@ -32,8 +32,8 @@ Done when the user confirms the final list.
 
 ## 3. Check connections
 For each chosen module, check that its tools are actually available in this session:
-- **Claude:** look for tools from the connector named in `claude_connector`. If missing, tell the user to add it in Settings → Connectors (or ask their admin, for Microsoft 365 and other org connectors) and offer to continue without it.
-- **Codex:** look for tools from the MCP server named in `codex_mcp`. If missing, point to that server's block in `<toolkit>/adapters/codex/config.example.toml` (or the same file in the FirstMove repository).
+- **Claude:** look for tools from the Claude connector named in `claude_connector`. If missing, tell the user to add it in Settings → Connectors (or ask their admin, for Microsoft 365 and other org connectors) and offer to continue without it.
+- **Elsewhere:** look for tools that read that service. If missing, tell the user which tool needs connecting and offer to continue without it.
 
 Make one cheap read call per module (e.g. list today's events) to prove it works.
 Done when each module is marked `ok`, `not_connected`, or `skipped`, and the user has decided whether to keep the unconnected ones enabled.
@@ -43,7 +43,7 @@ Ask: "Which calendars should I watch? List every account: work, other companies 
 - `label` (how it shows in the brief) and `role` (work or personal).
 - `show`: `full`, or `busy_only` for calendars whose details the user wants kept out of the brief. Suggest `busy_only` for personal and family calendars.
 - `via`, picking the first that works:
-  1. `connector` / `mcp` if it is the account already connected for that provider (one Google account, one Microsoft 365 work account).
+  1. `connector` if it is the account already connected for that provider (one Google account, one Microsoft 365 work account).
   2. Shared into a connected account (e.g. a second Google calendar shared to the main Google account): `via: connector` with `google_calendar` set to its name.
   3. `ics` otherwise, when the toolkit is present. Walk the user through getting the calendar's private subscription link with the steps in the FirstMove calendar guide (`<toolkit>/docs/CALENDARS.md`). Ask them to add it themselves to `workspace/calendar-links.yaml` as `<short-name>: <link>`, rather than pasting it into the chat, and set `link: <short-name>` on the calendar. Without the toolkit, tell the user this calendar needs the FirstMove toolkit (a clone of https://github.com/mehmettahameral/FirstMove) and offer to skip it for now.
 - `color` (offer a distinct default per calendar).

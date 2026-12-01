@@ -1,6 +1,6 @@
 # MCP servers for the FirstMove modules, for OpenAI Codex.
 # Copy the blocks you need into ~/.codex/config.toml (or .codex/config.toml in this repo).
-# Each block's name matches `codex_mcp` in the module's front matter.
+# The `# modules:` comment on each block names the FirstMove modules it serves.
 #
 # Remote servers with OAuth: after adding, run `codex mcp login <name>`.
 # Endpoints change. If one fails, check the vendor's MCP docs and open a PR here.
@@ -41,8 +41,7 @@ url = "https://mcp.hubspot.com/"           # VERIFY: see HubSpot's MCP server do
 # Claude's Microsoft 365 connector is not available to Codex. One community option that uses
 # Microsoft Graph: https://github.com/softeria/ms-365-mcp-server — review it, and register an
 # Entra app with only the delegated read scopes you need (Calendars.Read, Mail.Read, Chat.Read,
-# ChannelMessage.Read.All, Files.Read.All, Sites.Read.All, Notes.Read for OneNote).
+# ChannelMessage.Read.All, Files.Read.All, Sites.Read.All). The onenote module reads exported pages through this server's file access.
 
-# [mcp_servers.ms365]              # modules: outlook-calendar, outlook-mail, teams, sharepoint
-# [mcp_servers.ms-graph]           # modules: onenote (can be the same server as ms365)
+# [mcp_servers.ms365]              # modules: outlook-calendar, outlook-mail, teams, sharepoint, onenote
 # Add the server exactly as its README shows for Codex, pinned to a release you have reviewed.

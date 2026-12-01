@@ -2,7 +2,6 @@
 module: gmail
 category: email
 claude_connector: "Gmail"
-codex_mcp: google-workspace
 ---
 
 # Gmail

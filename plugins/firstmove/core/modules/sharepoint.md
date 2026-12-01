@@ -2,7 +2,6 @@
 module: sharepoint
 category: docs
 claude_connector: "Microsoft 365"
-codex_mcp: ms365
 ---
 
 # SharePoint and OneDrive

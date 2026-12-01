@@ -2,7 +2,6 @@
 module: outlook-mail
 category: email
 claude_connector: "Microsoft 365"
-codex_mcp: ms365
 ---
 
 # Outlook Mail

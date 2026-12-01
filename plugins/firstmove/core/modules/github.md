@@ -2,7 +2,6 @@
 module: github
 category: work-tracking
 claude_connector: "GitHub"
-codex_mcp: github
 ---
 
 # GitHub

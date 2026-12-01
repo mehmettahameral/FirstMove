@@ -87,7 +87,7 @@ Write it for teammates: leave out VIP labels, deal values, personal calendars, a
 
 `calendars` in config lists every calendar, from any number of accounts. Treat them as one day:
 
-- **Gather each one** through the module that matches its `via`: `connector` or `mcp` → the provider's module (`google-calendar`, `outlook-calendar`); `ics` → `ics-calendar`. A calendar that fails gets its own `sources` entry, `module: "calendar:<label>"`.
+- **Gather each one** through the module that matches its `via`: `connector` → the provider's module (`google-calendar`, `outlook-calendar`); `ics` → `ics-calendar`. A calendar that fails gets its own `sources` entry, `module: "calendar:<label>"`.
 - **Tag** every `schedule[]` event with `calendar: <label>`, and list the calendars in the brief's top-level `calendars` field (label, role, color).
 - **Merge duplicates.** The same meeting often sits on two calendars (a work invite forwarded to a personal calendar, a client invite on both the client's and your own company's calendar). Same start and end, and a matching title or organizer → one event, `calendar` set to the label with `show: full`, the other labels in `also_on`.
 - **Find conflicts across calendars.** A personal appointment overlapping a work meeting is a conflict like any other; fill `conflict_with` on both.
