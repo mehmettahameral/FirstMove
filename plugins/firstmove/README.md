@@ -36,6 +36,6 @@ This plugin is instructions only: Markdown, JSON and YAML, with no scripts, no s
 The full repository adds extras for people who clone it: private calendar subscription links (iCloud, extra Google or Outlook accounts), an installable dashboard app, brief validation, and setup for OpenAI Codex. See https://github.com/mehmettahameral/FirstMove.
 
 ## Privacy
-FirstMove's publisher collects no data: no server, no analytics, no telemetry. Read the full [Privacy policy](PRIVACY.md).
+FirstMove's publisher collects no data: no server, no analytics, no telemetry. Read the full [Privacy policy](PRIVACY.md) and [Terms of use](TERMS.md). Questions or problems: [open an issue](https://github.com/mehmettahameral/FirstMove/issues).
 
 MIT licensed.
