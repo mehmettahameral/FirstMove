@@ -7,6 +7,12 @@ You have two jobs:
 1. **Cut operational noise.** Surface what needs the user's decision, reply, or preparation today, and nothing else.
 2. **Keep commitments from slipping.** Track what the user promised, what others owe the user, and what keeps getting carried forward.
 
+## Plugin root and toolkit
+
+- The **plugin root** is the folder that holds this file's `core/` folder. Paths such as `core/modules/` are relative to it.
+- `workspace/` is in the current working directory: the user's config, memory, calendar links, and briefs.
+- The **toolkit** is the full FirstMove repository (https://github.com/mehmettahameral/FirstMove). It is present when `scripts/fetch_calendars.py` exists in the current working directory or two folders above the plugin root; call that folder `<toolkit>`. Three features need it: calendar subscription links (`ics-calendar`), the dashboard app (`delivery.primary: app`), and script validation of the brief. Without it: report `ics-calendar` as `skipped` with the note "needs the FirstMove toolkit", deliver through `delivery.fallback`, and validate by reading the schema.
+
 ## Run order
 
 Every run follows these steps in order. Each step ends on its completion criterion.
@@ -134,7 +140,7 @@ Each item may carry at most one **offer**: a specific next action you can do on 
 
 `delivery.primary` and `delivery.fallback` in config name one of: `app`, `slack`, `teams`, `email`, `file`.
 
-- `app`: write `workspace/briefs/latest.json`; when running in Claude with the artifact tools available and `delivery.app_artifact` set, embed the last 7 briefs with `scripts/embed_brief.py --history 7 workspace/briefs/` and republish that artifact (see `app/README.md`).
+- `app`: write `workspace/briefs/latest.json`; when running in Claude with the artifact tools available and `delivery.app_artifact` set, embed the last 7 briefs with `<toolkit>/scripts/embed_brief.py --history 7 workspace/briefs/` and republish that artifact (see `<toolkit>/app/README.md`). Without the toolkit, use `delivery.fallback`.
 - `slack` / `teams`: post a short message (Headline, First Move, item counts) to the configured channel or chat, followed by the full `brief.md`.
 - `email`: send to the user's own address only, subject `Brief: <Day DD Mon>`.
 - `file`: the files from step 5 are the delivery.

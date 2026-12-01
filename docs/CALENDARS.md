@@ -2,7 +2,7 @@
 
 One brief can cover every calendar you have: your company's Outlook, a client's Outlook, your personal Gmail, a family iCloud calendar, a school calendar. It merges them into one day, flags clashes across them (a dentist appointment over a work meeting), and can keep personal calendars to "Busy" only.
 
-Each calendar is one entry in `calendars` in `workspace/config.yaml`. The setup skill fills these in for you; this page explains the options.
+Each calendar is one entry in `calendars` in `workspace/config.yaml`. The setup skill fills these in for you; this page explains the options. Subscription links need the FirstMove toolkit: a clone of this repository.
 
 ## Pick a route for each calendar
 
@@ -33,16 +33,16 @@ On iPhone or iPad: Calendar → Calendars → tap ⓘ next to the calendar → t
 ## Storing the links safely
 Anyone with one of these links can read that calendar. Treat them like passwords.
 
-1. Put them in `workspace/secrets.env` (it is gitignored), one per line:
+1. Put them in `workspace/calendar-links.yaml` (the whole `workspace/` folder is gitignored), one per line:
+   ```yaml
+   northwind: https://outlook.office365.com/owa/calendar/YOUR-PUBLISHED-CALENDAR/calendar.ics
+   family-icloud: webcal://YOUR-ICLOUD-PUBLIC-CALENDAR-LINK
    ```
-   CAL_NORTHWIND=https://outlook.office365.com/owa/calendar/.../calendar.ics
-   CAL_ICLOUD=webcal://p123-caldav.icloud.com/published/2/...
-   ```
-2. Reference the variable name in config:
+2. Refer to each one by its short name in `workspace/config.yaml`:
    ```yaml
    calendars:
-     - { label: "Northwind (client)", provider: outlook, via: ics, url_env: CAL_NORTHWIND, role: work, show: full }
-     - { label: "Family iCloud", provider: icloud, via: ics, url_env: CAL_ICLOUD, role: personal, show: busy_only }
+     - { label: "Northwind (client)", provider: outlook, via: ics, link: northwind, role: work, show: full }
+     - { label: "Family iCloud", provider: icloud, via: ics, link: family-icloud, role: personal, show: busy_only }
    ```
 3. Paste links into the file yourself rather than into a chat, so they stay out of chat history.
 4. If a link leaks, reset it: Google has *Reset* next to the secret address, Outlook lets you unpublish and republish, iCloud lets you turn *Public Calendar* off and on.

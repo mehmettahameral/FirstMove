@@ -12,7 +12,7 @@ Today's shape: meetings, conflicts, and what to prepare.
 ## Fetch
 - Every entry in config `calendars` with `provider: google` and `via: connector` or `mcp`. Without a `calendars` list, read the primary calendar.
 - Events from the start of today to the end of `brief.lookahead_days` (default: today plus tomorrow morning), in `user.timezone`.
-- A connector is signed in to one Google account. Calendars from a second Google account either get shared into this account (then list them here by name in `google_calendar`) or come in through `via: ics` (see `docs/CALENDARS.md`).
+- A connector is signed in to one Google account. Calendars from a second Google account either get shared into this account (then list them here by name in `google_calendar`) or come in through `via: ics` (needs the FirstMove toolkit; see its calendar guide, `docs/CALENDARS.md`).
 - For each event: title, start, end, attendees with response status, description, attached or linked documents, conferencing link.
 
 ## Signal

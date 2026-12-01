@@ -9,7 +9,7 @@ codex_mcp: ms-graph
 
 Action items and decisions from the user's OneNote meeting pages.
 
-Claude's Microsoft 365 connector does not read OneNote: notebooks appear in search, but opening them fails. To use this module, connect a separate Microsoft Graph MCP server with the `Notes.Read` permission (see `adapters/codex/config.example.toml` for the shape; the same server works in Claude as a custom connector). Without one, the user can export pages to Word or PDF into SharePoint and use the `sharepoint` module.
+Claude's Microsoft 365 connector does not read OneNote: notebooks appear in search, but opening them fails. To use this module, connect a separate Microsoft Graph MCP server with the `Notes.Read` permission (see `adapters/codex/config.example.toml` in the FirstMove repository for the shape; the same server works in Claude as a custom connector). Without one, the user can export pages to Word or PDF into SharePoint and use the `sharepoint` module.
 
 ## Fetch
 - Pages in `notebooks` modified in the last `brief.lookback_hours`.

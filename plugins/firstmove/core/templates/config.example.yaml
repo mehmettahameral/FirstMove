@@ -23,13 +23,14 @@ vips:
 # provider: google | outlook | icloud | ics
 # via:      connector (Claude connector) | mcp (Codex MCP server) | ics (subscription link)
 # show:     full (titles and attendees) | busy_only (appears as "Busy", e.g. a personal calendar)
-# For via: ics, put the secret link in workspace/secrets.env and name the variable in url_env.
-# How to get each link: docs/CALENDARS.md
+# For via: ics (needs the FirstMove toolkit), put each private link in workspace/calendar-links.yaml
+# as `<short-name>: <link>` and set `link: <short-name>` here. How to get the links: docs/CALENDARS.md
+# in the FirstMove repository.
 calendars:
   - { label: "Example Ltd", provider: outlook, via: connector, role: work, show: full, color: "#0F6CBD" }
-  - { label: "Northwind (client)", provider: outlook, via: ics, url_env: CAL_NORTHWIND, role: work, show: full, color: "#7A4CC2" }
+  - { label: "Northwind (client)", provider: outlook, via: ics, link: northwind, role: work, show: full, color: "#7A4CC2" }
   - { label: "Personal Gmail", provider: google, via: connector, role: personal, show: busy_only, color: "#2F7D5B" }
-  - { label: "Family iCloud", provider: icloud, via: ics, url_env: CAL_ICLOUD, role: personal, show: busy_only, color: "#C2410C" }
+  - { label: "Family iCloud", provider: icloud, via: ics, link: family-icloud, role: personal, show: busy_only, color: "#C2410C" }
 
 modules:
   # Any file name from core/modules/ (without .md).

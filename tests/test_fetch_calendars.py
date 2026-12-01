@@ -100,7 +100,7 @@ calendars:
   - {{ label: Work, provider: outlook, via: connector }}
   - {{ label: Client, provider: outlook, via: ics, path: "{FIX / 'outlook.ics'}" }}
   - {{ label: Family, provider: icloud, via: ics, path: "{FIX / 'icloud.ics'}", show: busy_only }}
-  - {{ label: Missing, provider: google, via: ics, url_env: CAL_MISSING }}
+  - {{ label: Missing, provider: google, via: ics, link: missing }}
 """)
             r = subprocess.run([sys.executable, str(ROOT / "scripts" / "fetch_calendars.py"), "--date", "2026-12-01"],
                                cwd=d, capture_output=True, text=True)
@@ -108,7 +108,7 @@ calendars:
             out = json.loads((d / "workspace" / "cache" / "calendars.json").read_text())
             status = {c["label"]: c["status"] for c in out["calendars"]}
             self.assertEqual(status, {"Work": "handled_by_connector", "Client": "ok", "Family": "ok", "Missing": "failed"})
-            self.assertIn("CAL_MISSING is not set", r.stdout)
+            self.assertIn("'missing' is not in workspace/calendar-links.yaml", r.stdout)
             starts = [e["start"] for e in out["events"]]
             self.assertEqual(starts, sorted(starts))
 

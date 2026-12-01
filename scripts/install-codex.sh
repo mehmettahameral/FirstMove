@@ -12,7 +12,7 @@ else
 fi
 
 mkdir -p "$target"
-for skill in "$repo_root"/skills/*/; do
+for skill in "$repo_root"/plugins/firstmove/skills/*/; do
   name="$(basename "$skill")"
   link="$target/firstmove-$name"
   if [[ -e "$link" && ! -L "$link" ]]; then

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a brief.json against core/schema/brief.schema.json.
+"""Validate a brief.json against plugins/firstmove/core/schema/brief.schema.json.
 
 Usage: python3 scripts/validate_brief.py workspace/briefs/latest.json
 Exit code 0 when valid, 1 when invalid. Uses `jsonschema` when installed,
@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-SCHEMA = Path(__file__).resolve().parent.parent / "core" / "schema" / "brief.schema.json"
+SCHEMA = Path(__file__).resolve().parent.parent / "plugins" / "firstmove" / "core" / "schema" / "brief.schema.json"
 
 
 def fallback_check(brief: dict, schema: dict) -> list[str]:

@@ -1,6 +1,6 @@
 # Roadmap and ideas
 
-Contributions welcome. New integrations start from `core/modules/_TEMPLATE.md`; new workflows start as a folder under `skills/`.
+Contributions welcome. New integrations start from `plugins/firstmove/core/modules/_TEMPLATE.md`; new workflows start as a folder under `plugins/firstmove/skills/`.
 
 ## More integrations
 | Module | Why it helps |

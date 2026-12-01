@@ -1,7 +1,7 @@
 ---
 module: ics-calendar
 category: calendar
-claude_connector: "none (runs scripts/fetch_calendars.py)"
+claude_connector: "none (needs the FirstMove toolkit)"
 codex_mcp: none
 ---
 
@@ -10,13 +10,10 @@ codex_mcp: none
 Brings in any calendar that has an iCal (`.ics`) subscription link: iCloud, a second Gmail account, another company's Outlook, a school or club calendar. This is how one brief covers calendars from many accounts.
 
 ## Fetch
-1. Run:
-   ```bash
-   python3 scripts/fetch_calendars.py
-   ```
-   It reads every `calendars` entry with `via: ics`, takes each link from `workspace/secrets.env` (variable named in `url_env`), expands recurring events, converts times to `user.timezone`, applies `show: busy_only`, and writes `workspace/cache/calendars.json`.
+Needs the toolkit (see *Plugin root and toolkit* in `core/system-prompt.md`).
+1. Run `<toolkit>/scripts/fetch_calendars.py`. It reads every `calendars` entry with `via: ics`, takes each link from `workspace/calendar-links.yaml` (key named in `link`), expands recurring events, converts times to `user.timezone`, applies `show: busy_only`, and writes `workspace/cache/calendars.json`.
 2. Read `workspace/cache/calendars.json`. Each event already carries `calendar`, `title`, `start`, `end`, `all_day`, `busy_only`, and (for full calendars) `location`, `organizer`, `attendees`.
-3. When you cannot run code, report every `via: ics` calendar as `status: skipped`, note "needs scripts/fetch_calendars.py", and continue.
+3. Without the toolkit, or when you cannot run code, report every `via: ics` calendar as `status: skipped` with the note "needs the FirstMove toolkit", and continue.
 
 ## Signal
 Same as `google-calendar.md` *Signal*, then the system prompt's *Multiple calendars* rules: merge duplicates, flag conflicts across calendars, keep busy-only calendars opaque.
@@ -31,7 +28,7 @@ Events marked free (`free: true` in the cache), cancelled events (the script alr
 Same as `google-calendar.md` *Activity*, for calendars with `show: full` only. Kind: `meetings`.
 
 ## Settings
-Per entry in `calendars`: `url_env` (name of the variable in `workspace/secrets.env`), or `path` (a local `.ics` file, for testing).
+Per entry in `calendars`: `link` (key in `workspace/calendar-links.yaml`), or `path` (a local `.ics` file, for testing).
 
 ## Setup questions
 Asked in the setup skill's calendar step.

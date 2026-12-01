@@ -24,7 +24,7 @@ Requires a recent Claude desktop app (Mac or Windows). "Install as app" is in be
 
 Each morning, the `daily-brief` skill embeds the new brief (with `--history 7 workspace/briefs/` for the day strip) and republishes the same artifact. Edits to the artifact flow through to the installed app.
 
-**Before sharing the app with anyone:** the embedded brief contains your meetings, names, and message excerpts. Share a copy embedded with the sample instead (`python3 scripts/embed_brief.py core/schema/example-brief.json --sample -o shared.html`).
+**Before sharing the app with anyone:** the embedded brief contains your meetings, names, and message excerpts. Share a copy embedded with the sample instead (`python3 scripts/embed_brief.py plugins/firstmove/core/schema/example-brief.json --sample -o shared.html`).
 
 ## Customising
-Everything is in one file: CSS variables at the top (colours, fonts, dark mode), then the renderer. The page only reads the fields defined in `core/schema/brief.schema.json`, so any agent that writes a valid brief works with it.
+Everything is in one file: CSS variables at the top (colours, fonts, dark mode), then the renderer. The page only reads the fields defined in `plugins/firstmove/core/schema/brief.schema.json`, so any agent that writes a valid brief works with it.

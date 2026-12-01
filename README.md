@@ -75,22 +75,27 @@ Scheduling and viewing: [`adapters/codex/README.md`](adapters/codex/README.md).
 `brief.json` is the contract: any agent can write it and any viewer can read it.
 
 ## Repository layout
+The repository has two parts:
+
+- **The plugin** (`plugins/firstmove/`): instructions only, Markdown, JSON and YAML. This is what the Claude plugin directory and `/plugin install` deliver, and it runs the whole brief and standup on its own.
+- **The toolkit** (everything else): optional scripts and extras for people who clone the repo, namely calendar subscription links (iCloud, extra accounts), the installable dashboard, brief validation, and Codex setup.
+
 ```
-core/
-  system-prompt.md        the chief of staff's instructions (single source of truth)
-  modules/                one file per integration; copy _TEMPLATE.md to add one
-  schema/                 brief.schema.json + an example brief
-  templates/              config.example.yaml, memory.template.md
-skills/
-  setup/                  the onboarding interview
-  daily-brief/            the scheduled run
-adapters/
-  claude/                 plugin, scheduled task and cloud routine notes
-  codex/                  MCP config examples, scheduling
-app/                      the dashboard (one HTML file)
-scripts/                  fetch_calendars.py, validate_brief.py, embed_brief.py, serve_app.py, install-codex.sh
-tests/                    python3 -m unittest discover tests
-workspace/                YOUR data: config, secrets.env, memory, briefs (gitignored)
+plugins/firstmove/           THE PLUGIN
+  .claude-plugin/            plugin.json, icon.png
+  core/system-prompt.md      the chief of staff's instructions (single source of truth)
+  core/modules/              one file per integration; copy _TEMPLATE.md to add one
+  core/schema/               brief.schema.json + an example brief
+  core/templates/            config.example.yaml, memory.template.md
+  skills/setup/              the onboarding interview
+  skills/daily-brief/        the scheduled run
+.claude-plugin/marketplace.json   lets people install from this repo
+app/                         THE TOOLKIT: dashboard (one HTML file)
+scripts/                     fetch_calendars.py, validate_brief.py, embed_brief.py, serve_app.py, install-codex.sh
+adapters/                    Claude and Codex setup guides, Codex MCP examples
+docs/                        CALENDARS.md, ROADMAP.md
+tests/                       python3 -m unittest discover tests
+workspace/                   YOUR data: config, calendar links, memory, briefs (gitignored)
 ```
 
 ## What FirstMove runs, reads and sends
@@ -99,15 +104,15 @@ FirstMove is skills (instructions) plus a few small, readable Python scripts. It
 - **Reads** your tools only through the connectors (Claude) or MCP servers (Codex) that you connect yourself, with the permissions you grant them.
 - **Writes** only inside `workspace/` in your working folder: config, memory, briefs, and a calendar cache.
 - **Sends** the brief to the delivery channel you choose (your own Slack/Teams chat, your own email, or a file), and, only if you set `standup.share_mode: post`, your standup to the team channel you name. Everything else it drafts for you to send.
-- **Fetches** the calendar subscription links you list in `workspace/secrets.env` (`scripts/fetch_calendars.py`), straight from the calendar provider. The links are never printed or stored anywhere else.
+- **Fetches** (toolkit only) the calendar subscription links you list in `workspace/calendar-links.yaml` (`scripts/fetch_calendars.py`), straight from the calendar provider. The links are never printed or stored anywhere else.
 - **Runs locally**: `scripts/validate_brief.py` (checks a brief), `scripts/embed_brief.py` (puts a brief into the dashboard page), `scripts/serve_app.py` (serves the dashboard on `127.0.0.1` only), `scripts/install-codex.sh` (links the skills for Codex).
 - **Publishes** the dashboard as a private Claude artifact only when you choose the `app` delivery.
 
 ## Privacy
-Your `workspace/` folder holds VIP names, commitments and message excerpts. It is gitignored here. If you run the brief from a cloud routine, use a **private** copy of this repo. Before sharing the dashboard, embed the sample brief instead of yours.
+Your `workspace/` folder holds VIP names, commitments, message excerpts and private calendar links. It is gitignored here. If you run the brief from a cloud routine, use a **private** copy of this repo. Before sharing the dashboard, embed the sample brief instead of yours.
 
 ## Contributing
-New integrations: copy `core/modules/_TEMPLATE.md`, fill every section, and add the Codex MCP block to `adapters/codex/config.example.toml`. Schema changes: keep them backward compatible and run `python3 scripts/validate_brief.py core/schema/example-brief.json`. Ideas: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+New integrations: copy `plugins/firstmove/core/modules/_TEMPLATE.md`, fill every section, and add the Codex MCP block to `adapters/codex/config.example.toml`. Schema changes: keep them backward compatible and run `python3 scripts/validate_brief.py plugins/firstmove/core/schema/example-brief.json`. Ideas: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## License
 MIT

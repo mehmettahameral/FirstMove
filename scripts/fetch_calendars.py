@@ -3,22 +3,21 @@
 
 Covers iCloud, extra Google accounts, other companies' Outlook calendars, and any
 other calendar with an iCal link. Reads every `calendars` entry with `via: ics`
-from workspace/config.yaml; each link comes from workspace/secrets.env (or the
-environment) under the variable named in `url_env`, or from a local `path`.
+from workspace/config.yaml; each link comes from workspace/calendar-links.yaml
+under the key named in `link`, or from a local `path`.
 
 Usage:
   python3 scripts/fetch_calendars.py                    # today (+ brief.lookahead_days)
   python3 scripts/fetch_calendars.py --date 2026-12-01 --days 2
 Output: workspace/cache/calendars.json, plus one status line per calendar.
 
-Requires: python-dateutil and PyYAML (pip install python-dateutil pyyaml).
-Links are secrets: this script never prints or stores them.
+Requires: python-dateutil and PyYAML.
+Links are private: this script never prints or stores them.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import urllib.error
@@ -30,7 +29,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 try:
     from dateutil.rrule import rrulestr, rruleset
 except ImportError:  # pragma: no cover
-    sys.exit("Missing python-dateutil. Install it with: pip install python-dateutil")
+    sys.exit("Missing python-dateutil (see docs/CALENDARS.md).")
 
 WINDOWS_TZ = {
     "GMT Standard Time": "Europe/London", "Greenwich Standard Time": "Atlantic/Reykjavik",
@@ -255,27 +254,24 @@ def events_from_ics(text: str, cal: dict, win_start: datetime, win_end: datetime
 
 
 # ---------------------------------------------------------------- config and IO
-def load_env(path: Path) -> dict:
-    env = {}
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                k, v = line.split("=", 1)
-                env[k.strip()] = v.strip().strip('"').strip("'")
-    env.update({k: v for k, v in os.environ.items() if k.startswith("CAL_")})
-    return env
+def load_links(path: Path) -> dict:
+    """workspace/calendar-links.yaml: `<short-name>: <link>` per line."""
+    if not path.exists():
+        return {}
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else {}
 
 
-def read_source(cal: dict, env: dict) -> str:
+def read_source(cal: dict, links: dict) -> str:
     if cal.get("path"):
         return Path(cal["path"]).expanduser().read_text(encoding="utf-8")
-    var = cal.get("url_env")
-    if not var:
-        raise ValueError("no url_env or path set")
-    url = env.get(var)
+    key = cal.get("link")
+    if not key:
+        raise ValueError("no link or path set")
+    url = links.get(str(key))
     if not url:
-        raise ValueError(f"{var} is not set in workspace/secrets.env")
+        raise ValueError(f"'{key}' is not in workspace/calendar-links.yaml")
     url = re.sub(r"^webcals?://", "https://", url.strip(), flags=re.I)
     req = urllib.request.Request(url, headers={"User-Agent": "firstmove-calendar/1.0", "Accept": "text/calendar"})
     try:
@@ -284,13 +280,13 @@ def read_source(cal: dict, env: dict) -> str:
     except urllib.error.HTTPError as e:
         raise ValueError(f"HTTP {e.code} from the calendar link (it may have been reset or unpublished)") from None
     except urllib.error.URLError as e:
-        raise ValueError(f"could not reach the calendar host ({e.reason.__class__.__name__}); this environment may block it") from None
+        raise ValueError(f"could not reach the calendar host ({e.reason.__class__.__name__}); the network here may block it") from None
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", type=Path, default=ROOT / "workspace" / "config.yaml")
-    ap.add_argument("--secrets", type=Path, default=ROOT / "workspace" / "secrets.env")
+    ap.add_argument("--links", type=Path, default=ROOT / "workspace" / "calendar-links.yaml")
     ap.add_argument("--out", type=Path, default=ROOT / "workspace" / "cache" / "calendars.json")
     ap.add_argument("--date", help="first day, YYYY-MM-DD (default: today in user.timezone)")
     ap.add_argument("--days", type=int, help="number of days (default: 1 + brief.lookahead_days)")
@@ -299,7 +295,7 @@ def main() -> int:
     try:
         import yaml
     except ImportError:
-        sys.exit("Missing PyYAML. Install it with: pip install pyyaml")
+        sys.exit("Missing PyYAML (see docs/CALENDARS.md).")
     if not args.config.exists():
         sys.exit(f"No config at {args.config}. Run the setup skill first.")
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8")) or {}
@@ -308,7 +304,7 @@ def main() -> int:
     days = args.days or 1 + int((cfg.get("brief") or {}).get("lookahead_days", 1))
     win_start = datetime.combine(day0, time.min, tzinfo=user_tz)
     win_end = win_start + timedelta(days=days)
-    env = load_env(args.secrets)
+    links = load_links(args.links)
 
     result = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "timezone": str(user_tz), "window": {"start": win_start.isoformat(), "end": win_end.isoformat()},
@@ -319,7 +315,7 @@ def main() -> int:
             entry.update(status="handled_by_connector", events=0)
         else:
             try:
-                evs = events_from_ics(read_source(cal, env), cal, win_start, win_end, user_tz)
+                evs = events_from_ics(read_source(cal, links), cal, win_start, win_end, user_tz)
                 entry.update(status="ok", events=len(evs))
                 result["events"].extend(evs)
             except Exception as e:  # report and continue with the other calendars
