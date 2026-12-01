@@ -39,9 +39,9 @@ Inspired by Matt Paige's posts [How I turned Claude Code into my chief of staff]
 1. Connect your tools in Claude: **Settings → Connectors**.
 2. Install the plugin. In Claude Code:
    ```
-   /plugin marketplace add mehmettahameral/firstmove
-   /plugin install firstmove
+   /plugin install firstmove --marketplace mehmettahameral/firstmove
    ```
+   On Claude Code versions before 2.1.275, run `/plugin marketplace add mehmettahameral/firstmove` first, then `/plugin install firstmove`.
    Or clone the repo and open it in Claude.
 3. Say **"Run the FirstMove setup"**. It asks which tools to connect, checks each one, asks about your VIPs and delivery, writes your config, runs a first brief, and sets up the schedule.
 
@@ -90,6 +90,16 @@ scripts/                  fetch_calendars.py, validate_brief.py, embed_brief.py,
 tests/                    python3 -m unittest discover tests
 workspace/                YOUR data: config, secrets.env, memory, briefs (gitignored)
 ```
+
+## What FirstMove runs, reads and sends
+FirstMove is skills (instructions) plus a few small, readable Python scripts. It has no server of its own, collects no telemetry, and contacts nothing beyond what's listed here.
+
+- **Reads** your tools only through the connectors (Claude) or MCP servers (Codex) that you connect yourself, with the permissions you grant them.
+- **Writes** only inside `workspace/` in your working folder: config, memory, briefs, and a calendar cache.
+- **Sends** the brief to the delivery channel you choose (your own Slack/Teams chat, your own email, or a file), and, only if you set `standup.share_mode: post`, your standup to the team channel you name. Everything else it drafts for you to send.
+- **Fetches** the calendar subscription links you list in `workspace/secrets.env` (`scripts/fetch_calendars.py`), straight from the calendar provider. The links are never printed or stored anywhere else.
+- **Runs locally**: `scripts/validate_brief.py` (checks a brief), `scripts/embed_brief.py` (puts a brief into the dashboard page), `scripts/serve_app.py` (serves the dashboard on `127.0.0.1` only), `scripts/install-codex.sh` (links the skills for Codex).
+- **Publishes** the dashboard as a private Claude artifact only when you choose the `app` delivery.
 
 ## Privacy
 Your `workspace/` folder holds VIP names, commitments and message excerpts. It is gitignored here. If you run the brief from a cloud routine, use a **private** copy of this repo. Before sharing the dashboard, embed the sample brief instead of yours.

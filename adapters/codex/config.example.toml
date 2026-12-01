@@ -10,7 +10,7 @@
 
 [mcp_servers.github]          # modules: github
 url = "https://api.githubcopilot.com/mcp/"
-bearer_token_env_var = "GITHUB_PAT"   # a fine-grained PAT with read access is enough
+# Sign in as GitHub's MCP server docs describe for Codex; grant read access only.
 
 [mcp_servers.atlassian]       # modules: jira
 url = "https://mcp.atlassian.com/v2/mcp"   # OAuth: codex mcp login atlassian
@@ -33,11 +33,9 @@ url = "https://mcp.hubspot.com/"           # VERIFY: see HubSpot's MCP server do
 # No official Google Workspace MCP server is assumed here. One widely used community option:
 # https://github.com/taylorwilsdon/google_workspace_mcp  — review its code and scopes before use.
 
-# Check flags and auth setup in the server README before enabling.
 # [mcp_servers.google-workspace]   # modules: google-calendar, gmail
-# command = "uvx"
-# args = ["workspace-mcp", "--tools", "gmail", "calendar", "--read-only"]
-# env_vars = ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET"]
+# Add the server exactly as its README shows for Codex, pinned to a release you have reviewed,
+# with read-only Gmail and Calendar scopes.
 
 # ── Microsoft 365 (community server) ───────────────────────────
 # Claude's Microsoft 365 connector is not available to Codex. One community option that uses
@@ -45,11 +43,6 @@ url = "https://mcp.hubspot.com/"           # VERIFY: see HubSpot's MCP server do
 # Entra app with only the delegated read scopes you need (Calendars.Read, Mail.Read, Chat.Read,
 # ChannelMessage.Read.All, Files.Read.All, Sites.Read.All, Notes.Read for OneNote).
 
-# Check flags and auth setup in the server README before enabling.
 # [mcp_servers.ms365]              # modules: outlook-calendar, outlook-mail, teams, sharepoint
-# command = "npx"
-# args = ["-y", "@softeria/ms-365-mcp-server", "--read-only"]
-
 # [mcp_servers.ms-graph]           # modules: onenote (can be the same server as ms365)
-# command = "npx"
-# args = ["-y", "@softeria/ms-365-mcp-server", "--read-only"]
+# Add the server exactly as its README shows for Codex, pinned to a release you have reviewed.

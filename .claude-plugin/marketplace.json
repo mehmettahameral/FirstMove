@@ -1,6 +1,12 @@
 {
   "name": "firstmove",
-  "owner": { "name": "Mehmet Taha Meral" },
+  "owner": {
+    "name": "Mehmet Taha Meral"
+  },
+  "metadata": {
+    "description": "FirstMove: the open-source AI chief of staff for Claude and Codex. A daily brief and standup across your calendars, email, chat, docs, Jira and GitHub.",
+    "version": "0.2.0"
+  },
   "plugins": [
     {
       "name": "firstmove",
