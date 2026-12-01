@@ -109,6 +109,8 @@ FirstMove is skills (instructions) plus a few small, readable Python scripts. It
 - **Publishes** the dashboard as a private Claude artifact only when you choose the `app` delivery.
 
 ## Privacy
+Read the [Privacy policy](plugins/firstmove/PRIVACY.md).
+
 Your `workspace/` folder holds VIP names, commitments, message excerpts and private calendar links. It is gitignored here. If you run the brief from a cloud routine, use a **private** copy of this repo. Before sharing the dashboard, embed the sample brief instead of yours.
 
 ## Contributing

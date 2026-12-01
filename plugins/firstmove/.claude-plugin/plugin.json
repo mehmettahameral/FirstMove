@@ -1,13 +1,14 @@
 {
   "name": "firstmove",
-  "version": "0.3.0",
-  "description": "FirstMove, the open-source AI chief of staff: a daily brief across calendar, email, chat, docs, CRM, Jira and GitHub, with memory and an installable dashboard.",
+  "version": "0.3.1",
+  "description": "FirstMove, the open-source AI chief of staff: a daily brief and standup across your calendars, email, chat, docs, CRM, Jira and GitHub, with memory of your commitments.",
   "author": {
     "name": "Mehmet Taha Meral"
   },
   "homepage": "https://github.com/mehmettahameral/firstmove",
   "repository": "https://github.com/mehmettahameral/firstmove",
   "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/mehmettahameral/FirstMove/blob/main/plugins/firstmove/PRIVACY.md",
   "keywords": [
     "firstmove",
     "ai-chief-of-staff",
