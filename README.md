@@ -2,6 +2,8 @@
 
 **The open-source AI chief of staff for Claude and Codex.**
 
+![FirstMove reads your calendars, email, chat, docs, Jira and GitHub, and turns them into one brief: a standup, your schedule across every calendar, who is waiting on you, and your first move.](docs/hero.png)
+
 Every morning, FirstMove reads your calendars, email, chat, docs, CRM, Jira and GitHub, and hands you one ranked brief: what you did yesterday, what's on today, what's blocking you, and your **first move**, the one thing to do in the next 30 minutes. It remembers your commitments between days, so it can tell you what keeps slipping.
 
 Runs on **Claude** (plugin, scheduled task or cloud routine, with an installable desktop app) and **OpenAI Codex**. You choose the integrations during setup.
